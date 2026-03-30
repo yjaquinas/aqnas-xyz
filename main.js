@@ -21,35 +21,33 @@
     });
   }
 
-  /* --- Floating nav: show as soon as user scrolls down --- */
+  /* --- Floating nav --- */
   const nav = document.getElementById('nav');
   if (!nav) return;
 
-  /* Scroll hint */
+  function getNavHeight() {
+    return nav.offsetHeight;
+  }
+
+  /* Hero scroll hint */
   const scrollHint = document.querySelector('.hero__scroll-hint');
   if (scrollHint) {
     scrollHint.addEventListener('click', (e) => {
       e.preventDefault();
       const hunt = document.getElementById('hunt');
       if (hunt) {
-        window.scrollTo({ top: hunt.offsetTop - nav.offsetHeight, behavior: 'smooth' });
+        window.scrollTo({ top: hunt.offsetTop - getNavHeight(), behavior: 'smooth' });
       }
     });
   }
 
-  /* Show nav on scroll */
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('is-visible', window.scrollY > 0);
-  }, { passive: true });
-
-  /* Nav link clicks with offset */
-  const navHeight = nav.offsetHeight;
+  /* Nav link clicks — scroll-margin-top handles offset via CSS */
   nav.querySelectorAll('.nav__link[href^="#"]').forEach((link) => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
       const target = document.querySelector(link.getAttribute('href'));
       if (target) {
-        window.scrollTo({ top: target.offsetTop - navHeight, behavior: 'smooth' });
+        target.scrollIntoView({ behavior: 'smooth' });
       }
     });
   });
@@ -69,7 +67,7 @@
         }
       });
     },
-    { threshold: 0.3 }
+    { rootMargin: '-20% 0px -60% 0px' }
   );
   sections.forEach((s) => sectionObserver.observe(s));
 })();
