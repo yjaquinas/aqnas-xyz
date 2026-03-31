@@ -235,7 +235,7 @@ h1, h2, h3 {
   60% { transform: translateY(-3px); }
 }
 
-/* --- Sections (Hunt / Forge / Strike) --- */
+/* --- Sections (Gap / Forge / Strike) --- */
 .section {
   position: relative;
   min-height: 100vh;
@@ -254,7 +254,7 @@ h1, h2, h3 {
   position: relative;
 }
 
-.section-wrap--hunt {
+.section-wrap--gap {
   background-color: var(--alabaster);
 }
 

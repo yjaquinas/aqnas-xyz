@@ -34,9 +34,9 @@
   if (scrollHint) {
     scrollHint.addEventListener('click', (e) => {
       e.preventDefault();
-      const hunt = document.getElementById('hunt');
-      if (hunt) {
-        window.scrollTo({ top: hunt.offsetTop - getNavHeight(), behavior: 'smooth' });
+      const gap = document.getElementById('gap');
+      if (gap) {
+        window.scrollTo({ top: gap.offsetTop - getNavHeight(), behavior: 'smooth' });
       }
     });
   }
