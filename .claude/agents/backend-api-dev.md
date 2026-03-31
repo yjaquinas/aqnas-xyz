@@ -41,7 +41,7 @@ POST /submit              # Submit new problem — returns success partial
 GET   /admin              # Admin dashboard
 GET   /admin/problems     # All problems with status filter
 GET   /admin/submissions  # Unreviewed submissions
-PATCH /admin/problems/{id}/status  # Move: hunt → forge → strike
+PATCH /admin/problems/{id}/status  # Move: gap → forge → strike
 ```
 
 ### Client detection — apply to every route returning HTML
@@ -72,7 +72,7 @@ class ProblemCreate(ProblemBase):
 
 class ProblemRead(ProblemBase):
     id: int
-    status: str  # 'hunt' | 'forge' | 'strike'
+    status: str  # 'gap' | 'forge' | 'strike'
     vote_count: int
     created_at: datetime
 
@@ -81,7 +81,7 @@ class SubmissionCreate(SQLModel):
     email: str | None = None
 
 class StatusUpdate(SQLModel):
-    status: str  # 'hunt' | 'forge' | 'strike'
+    status: str  # 'gap' | 'forge' | 'strike'
 ```
 
 ## Vote deduplication

@@ -1,6 +1,6 @@
 # AQNAS
 
-Hunt problems. Forge solutions. Land the strike.
+Notice the gap. Forge solutions. Strike.
 
 AQNAS finds real-world frustrations and builds focused solutions for them. No meetings. No hand-holding. Problems in, solutions out.
 
@@ -10,7 +10,7 @@ Website: https://aqnas.xyz
 
 The site tracks work across three stages:
 
-- **The Hunt** — problems we're looking at right now
+- **The Gap** — problems we're looking at right now
 - **The Forge** — solutions being built
 - **The Strike** — problems solved and shipped
 

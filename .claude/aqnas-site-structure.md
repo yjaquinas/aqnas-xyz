@@ -6,7 +6,7 @@ description: Apply when working on any aqnas.xyz template, frontend component, s
 
 ## Three sections — fixed names, fixed order
 
-The Hunt   → `id="hunt"`   Problems on the radar. Status: `hunt` in database.
+The Gap    → `id="gap"`    Problems on the radar. Status: `gap` in database.
 The Forge  → `id="forge"`  Solutions in progress. Status: `forge` in database.
 The Strike → `id="strike"` Problems solved. Status: `strike` in database.
 
@@ -17,7 +17,7 @@ templates, copy, routes, or database values.
 
 Fixed top nav. Auto-hides on scroll down, reappears on scroll up.
 - Left: arch/anvil SVG logo (links to `#` / top of page)
-- Right: three links → The Hunt / The Forge / The Strike
+- Right: three links → The Gap / The Forge / The Strike
 - Active state: Cinnabar color on the link for currently visible section
 
 Nav CSS class: `.nav` with `.is-visible` toggled by scroll behavior.
@@ -28,7 +28,7 @@ Active link class: `.nav__link.is-active`
 Full viewport height. Centered content:
 1. Logo mark SVG (larger version)
 2. AQNAS wordmark (`<h1 class="hero__wordmark">`)
-3. Tagline: "Hunt problems. Forge solutions. Land the strike."
+3. Tagline: "Notice the gap. Forge solutions. Strike."
 4. `<hr class="hero__accent">` — Cinnabar horizontal rule (the one strike)
 5. Scroll hint link
 
@@ -55,9 +55,9 @@ Every problem card follows this exact structure:
 ## Section structure
 
 ```html
-<section id="[hunt|forge|strike]" class="section">
+<section id="[gap|forge|strike]" class="section">
   <div class="section__header">
-    <p class="section__label">The [Hunt|Forge|Strike]</p>
+    <p class="section__label">The [Gap|Forge|Strike]</p>
     <h2 class="section__title">[Section heading]</h2>
   </div>
   <div class="section__grid">

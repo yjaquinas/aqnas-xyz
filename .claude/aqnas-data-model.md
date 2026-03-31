@@ -14,11 +14,11 @@ description: Apply when writing any database code, SQLModel models, queries, mig
 | title | TEXT | NOT NULL, max 120 chars |
 | tagline | TEXT | NOT NULL, max 200 chars |
 | story | TEXT | NOT NULL |
-| status | TEXT | NOT NULL, default 'hunt', CHECK IN ('hunt','forge','strike') |
+| status | TEXT | NOT NULL, default 'gap', CHECK IN ('gap','forge','strike') |
 | vote_count | INTEGER | NOT NULL, default 0 |
 | created_at | DATETIME | NOT NULL, default utcnow |
 
-Status flow: `hunt` → `forge` → `strike`. Admin-only transition. Never skip stages.
+Status flow: `gap` → `forge` → `strike`. Admin-only transition. Never skip stages.
 
 ### votes
 
@@ -90,7 +90,7 @@ Both pragmas must be set at engine creation. Never remove them.
 
 ## Seed data
 
-The two existing Hunt problems must be seeded on first run if the problems
+The two existing Gap problems must be seeded on first run if the problems
 table is empty. Seed function runs in `app/init/database.py` after `create_all`.
 
 Check before seeding: `session.exec(select(func.count(Problem.id))).one() == 0`

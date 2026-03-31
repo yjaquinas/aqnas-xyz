@@ -62,7 +62,7 @@ Ask: "Apply these updates? [y / revise / n]"
 **README.md** — for non-technical visitors and future users:
 
 - Simple language — a 10-year-old should understand what this site does
-- What aqnas.xyz is and what The Hunt/Forge/Strike means
+- What aqnas.xyz is and what The Gap/Forge/Strike means
 - How to run it locally: `uv sync` then `./run.sh`
 - How to submit a problem (user perspective)
 - Event registry table (updated to current state)
@@ -84,7 +84,7 @@ Ask: "Apply these updates? [y / revise / n]"
 - Why votes use IP deduplication instead of sessions (no auth in v1)
 - How HTMX partial detection works in this project
 - How to add a new problem status (if ever needed)
-- How to promote a submission to a Hunt problem
+- How to promote a submission to a Gap problem
 - Gotchas: Caddy forwards real IP in X-Forwarded-For — use `get_client_ip()`
 
 ---

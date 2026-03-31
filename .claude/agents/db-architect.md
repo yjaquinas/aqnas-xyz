@@ -6,7 +6,7 @@ description: |
   and ensures WAL mode and integrity constraints are correct.
 
   Examples: "add the votes table", "write the Problem SQLModel", "create a
-  migration to add the status column", "add an index for faster Hunt queries".
+  migration to add the status column", "add an index for faster Gap queries".
 tools:
   - Read
   - Write
@@ -33,12 +33,12 @@ class Problem(SQLModel, table=True):
     title: str = Field(max_length=120)
     tagline: str = Field(max_length=200)
     story: str
-    status: str = Field(default="hunt")  # hunt | forge | strike
+    status: str = Field(default="gap")  # gap | forge | strike
     vote_count: int = Field(default=0)
     created_at: datetime = Field(default_factory=datetime.utcnow)
 ```
 
-Status values: `hunt` (visible in The Hunt), `forge` (visible in The Forge),
+Status values: `gap` (visible in The Gap), `forge` (visible in The Forge),
 `strike` (visible in The Strike). These are the only valid values.
 
 ### Votes (deduplication)
@@ -119,7 +119,7 @@ cannot be recreated from scratch.
 
 ## Seed data
 
-Initial Hunt problems (seed on first run if problems table is empty):
+Initial Gap problems (seed on first run if problems table is empty):
 
 Problem 1:
 
@@ -127,7 +127,7 @@ Problem 1:
 - tagline: "Your dev team speaks in tickets and commits. You need answers."
 - story: "You run a business. Your dev team sends updates full of jargon and
   ticket numbers. You have ten seconds — you need a scoreboard, not a lab report."
-- status: "hunt"
+- status: "gap"
 
 Problem 2:
 
@@ -137,7 +137,7 @@ Problem 2:
 - story: "You run a showroom. Every price change means peeling off stickers
   and slapping on new ones. Customers browse, walk out, and buy online. Your
   foot traffic is a revolving door — and nothing is making them stay."
-- status: "hunt"
+- status: "gap"
 
 ## Query patterns
 
@@ -156,7 +156,7 @@ Problems in each section ordered by: most votes first, newest first on tie.
 
 ## Constraints
 
-- Problem status must be one of: hunt, forge, strike. Add check constraint.
+- Problem status must be one of: gap, forge, strike. Add check constraint.
 - Problem title: max 120 chars.
 - Problem tagline: max 200 chars.
 - Vote IP: store as plain string (IPv4 or IPv6). Do not hash — used for dedup only.

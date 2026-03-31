@@ -2,7 +2,7 @@
 
 ## What this project is
 
-The main Aqnas website. Brand presence, public Problems Board (The Hunt), and
+The main Aqnas website. Brand presence, public Problems Board (The Gap), and
 the forge cycle made visible. Currently a static site on Cloudflare Pages.
 Migrating to FastAPI + HTMX + Alpine.js on Oracle Cloud Ubuntu 24.04.
 
@@ -34,7 +34,7 @@ Dev: OrbStack ubuntu-staging container mirrors production
 
 Three sections, fixed:
 
-**The Hunt** (#hunt)
+**The Gap** (#gap)
 Problems on the radar. Cards with title, tagline, divider, and story.
 Currently: 2 seed problem cards (static HTML).
 Target: dynamic, from database. Admin can add/move problems.
@@ -42,7 +42,7 @@ Target: dynamic, from database. Admin can add/move problems.
 **The Forge** (#forge)
 Solutions being delivered. In-progress work.
 Currently: empty ("Nothing on the anvil. The fire is lit and waiting.")
-Target: cards showing current work, linked to The Hunt problems.
+Target: cards showing current work, linked to The Gap problems.
 
 **The Strike** (#strike)
 Problems solved. Shipped products.
@@ -53,7 +53,7 @@ Target: cards showing completed Forge items.
 
 Fixed top nav, auto-hides on scroll down, reappears on scroll up.
 Brand: arch/anvil SVG logo (links to top).
-Links: The Hunt / The Forge / The Strike — active state tracks current section.
+Links: The Gap / The Forge / The Strike — active state tracks current section.
 
 ## Logo mark (do not modify without brand-designer approval)
 
@@ -73,7 +73,7 @@ Problems table:
 - title: text not null (punchy title — "The jargon wall")
 - tagline: text not null (one-line cost/context)
 - story: text not null (concrete scene paragraph)
-- status: text — 'hunt' | 'forge' | 'strike'
+- status: text — 'gap' | 'forge' | 'strike'
 - created_at: datetime default now
 - vote_count: integer default 0
 
@@ -103,7 +103,7 @@ Admin (protected, auth TBD):
 - GET  /admin               → admin dashboard
 - GET  /admin/problems      → all problems with status
 - GET  /admin/submissions   → unreviewed submissions
-- PATCH /admin/problems/{id}/status  → move hunt→forge→strike
+- PATCH /admin/problems/{id}/status  → move gap→forge→strike
 
 ## Template structure (target)
 
@@ -113,7 +113,7 @@ templates/
 │   └── index.jinja2         — full page with all three sections
 └── partials/
     ├── problem_card.jinja2  — single problem card (title/tagline/story)
-    ├── hunt_section.jinja2  — full Hunt section with cards
+    ├── gap_section.jinja2   — full Gap section with cards
     ├── forge_section.jinja2 — Forge section
     ├── strike_section.jinja2 — Strike section
     ├── vote_button.jinja2   — upvote button (HTMX)
@@ -153,7 +153,7 @@ Production: Oracle Cloud Ubuntu 24.04 (pending)
 
 - Cinnabar (accent) must not exceed 15% of any layout — enforce in every template
 - Logo SVG is not modified without explicit brand-designer approval
-- The Hunt/Forge/Strike naming is fixed — do not rename sections in code or copy
+- The Gap/Forge/Strike naming is fixed — do not rename sections in code or copy
 - No "About" page, no "Services" page, no founder name/photo
 - Submit form: no name required, email optional only
 - No user accounts in v1 — vote deduplication by IP only

@@ -6,7 +6,7 @@ description: |
   component patterns, and where Cinnabar is and isn't used on aqnas.xyz.
 
   Examples: "design the vote button states", "spec the problem card hover state",
-  "design the submit form layout", "review the Hunt section layout for brand
+  "design the submit form layout", "review the Gap section layout for brand
   compliance", "design the admin dashboard layout".
 tools:
   - Read
@@ -108,7 +108,7 @@ slightly lighter border). Placeholder in Slate. Submit CTA is the only Cinnabar
 element in the form area.
 
 **Admin dashboard**: functional over beautiful — this is internal tooling.
-Monospace data display where appropriate. Status badges: Hunt (Slate), Forge (amber
+Monospace data display where appropriate. Status badges: Gap (Slate), Forge (amber
 tones), Strike (Cinnabar — a completed strike, earned).
 
 ## Design anti-patterns for this project

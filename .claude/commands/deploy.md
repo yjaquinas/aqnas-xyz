@@ -64,7 +64,7 @@ Verify the site looks correct before deploying to production.
 
 Checks:
   [ ] Home page loads
-  [ ] The Hunt section shows problem cards
+  [ ] The Gap section shows problem cards
   [ ] Vote button visible
   [ ] Submit form visible
   [ ] No console errors

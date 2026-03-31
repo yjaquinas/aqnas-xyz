@@ -5,7 +5,7 @@ description: |
   HTMX for server interactions and Alpine.js for client state. Knows the exact
   template structure, section names, CSS variables, and HTMX patterns for this project.
 
-  Examples: "build the Hunt section template", "wire up the upvote button with HTMX",
+  Examples: "build the Gap section template", "wire up the upvote button with HTMX",
   "add Alpine.js nav active state tracking", "create the submit form partial",
   "migrate the static HTML to Jinja2 templates".
 tools:
@@ -33,7 +33,7 @@ templates/
 │   └── index.jinja2          — full page, all three sections
 └── partials/
     ├── problem_card.jinja2   — single problem card
-    ├── hunt_section.jinja2   — The Hunt section with all Hunt cards
+    ├── gap_section.jinja2    — The Gap section with all Gap cards
     ├── forge_section.jinja2  — The Forge section
     ├── strike_section.jinja2 — The Strike section
     ├── vote_button.jinja2    — HTMX upvote button (returned after vote)
@@ -61,7 +61,7 @@ When migrating to Alpine.js:
 
 ```html
 <nav
-  x-data="{ activeSection: 'hunt', scrolled: false }"
+  x-data="{ activeSection: 'gap', scrolled: false }"
   @scroll.window="scrolled = window.scrollY > 50"
   :class="{ 'is-visible': !scrolled || scrollingUp }"
 ></nav>

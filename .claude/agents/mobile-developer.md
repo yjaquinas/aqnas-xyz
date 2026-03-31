@@ -27,7 +27,7 @@ is proven demand for a native mobile experience.
 
 Build HXML templates for the aqnas.xyz Hyperview mobile client:
 
-- The Hunt screen (problem cards, vote interaction)
+- The Gap screen (problem cards, vote interaction)
 - Submit problem screen
 - The Forge and Strike screens
 
