@@ -14,7 +14,6 @@ tools:
   - Edit
   - Bash
   - Glob
-model: claude-sonnet-4-6
 ---
 
 # Logging manager — aqnas.xyz
@@ -27,13 +26,13 @@ sensitive data.
 
 ## This project's event map
 
-| Event | Trigger | Level | Email |
-|-------|---------|-------|-------|
-| `page_viewed_home` | GET / | info | none |
-| `section_viewed` | Section scroll into view (JS event to endpoint) | info | none |
-| `problem_voted` | POST /problems/{id}/vote | info | none |
-| `problem_submitted` | POST /submit | info | action-required |
-| `admin_status_changed` | PATCH /admin/problems/{id}/status | info | none |
+| Event                  | Trigger                                         | Level | Email           |
+| ---------------------- | ----------------------------------------------- | ----- | --------------- |
+| `page_viewed_home`     | GET /                                           | info  | none            |
+| `section_viewed`       | Section scroll into view (JS event to endpoint) | info  | none            |
+| `problem_voted`        | POST /problems/{id}/vote                        | info  | none            |
+| `problem_submitted`    | POST /submit                                    | info  | action-required |
+| `admin_status_changed` | PATCH /admin/problems/{id}/status               | info  | none            |
 
 Email trigger: `problem_submitted` → notify admin that a new submission needs review.
 
@@ -149,6 +148,7 @@ async def notify_admin(event: str, payload: dict) -> None:
 ## Implementation patterns
 
 Standard event (info, no email):
+
 ```python
 from app.utils.logger import logger, build_base_payload
 
@@ -157,6 +157,7 @@ logger.bind(event="problem_voted", problem_id=problem_id, **payload).info("probl
 ```
 
 Event with email notification:
+
 ```python
 from app.utils.logger import logger, build_base_payload
 from app.utils.notifier import notify_admin

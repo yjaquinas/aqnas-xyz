@@ -2,7 +2,6 @@
 name: update-logger
 description: Audit aqnas.xyz for trackable events and implement loguru event logging and admin email notifications.
 argument-hint: "[--scope 'specific routes or services to audit']"
-model: claude-sonnet-4-6
 ---
 
 # Update logger
@@ -10,6 +9,7 @@ model: claude-sonnet-4-6
 Implement or update event logging for aqnas.xyz.
 
 Parse arguments:
+
 - `--scope`: limit audit to specific routes or services (audits full codebase if omitted)
 
 ---
@@ -24,6 +24,7 @@ Invoke the `event-identifier` agent to scan the codebase:
 - Identify events not yet tracked
 
 Reference the known event map from CLAUDE.md:
+
 - `page_viewed_home`, `section_viewed`, `problem_voted`,
   `problem_submitted`, `admin_status_changed`
 
@@ -67,12 +68,12 @@ Add or update the event registry in README.md:
 ```markdown
 ## Event registry
 
-| Event | Trigger | Level | Email |
-|-------|---------|-------|-------|
-| `page_viewed_home` | GET / | info | none |
-| `problem_voted` | POST /problems/{id}/vote | info | none |
-| `problem_submitted` | POST /submit | info | action-required |
-| `admin_status_changed` | PATCH /admin/problems/{id}/status | info | none |
+| Event                  | Trigger                           | Level | Email           |
+| ---------------------- | --------------------------------- | ----- | --------------- |
+| `page_viewed_home`     | GET /                             | info  | none            |
+| `problem_voted`        | POST /problems/{id}/vote          | info  | none            |
+| `problem_submitted`    | POST /submit                      | info  | action-required |
+| `admin_status_changed` | PATCH /admin/problems/{id}/status | info  | none            |
 ```
 
 ---
@@ -80,6 +81,7 @@ Add or update the event registry in README.md:
 ## Phase 5 — Verify
 
 Invoke `qa-verifier` to confirm:
+
 - No syntax errors from logging additions
 - Email notify called only on `problem_submitted`
 - Errors never trigger email

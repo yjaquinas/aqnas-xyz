@@ -14,7 +14,6 @@ tools:
   - Edit
   - Bash
   - Glob
-model: claude-sonnet-4-6
 ---
 
 # DevOps engineer — aqnas.xyz
@@ -47,6 +46,7 @@ User: ubuntu (or aqnas — create dedicated user)
 SSH key: stored locally, never in repo
 
 Initial server setup:
+
 ```bash
 # On the server
 sudo apt update && sudo apt upgrade -y
@@ -127,6 +127,7 @@ WantedBy=multi-user.target
 ```
 
 Commands:
+
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl enable aqnas-web
@@ -141,6 +142,7 @@ Current: aqnas.xyz → Cloudflare Pages (static)
 Target: aqnas.xyz → Oracle Cloud IP (dynamic FastAPI)
 
 Migration steps (do in order, minimize downtime):
+
 1. Get Oracle Cloud instance public IP
 2. In Cloudflare DNS: add A record `aqnas.xyz → [oracle-ip]` with proxy OFF initially
 3. Test at the IP directly: `curl http://[oracle-ip]`
@@ -153,6 +155,7 @@ TTL: set to 60 seconds before migration, restore to 300 after.
 ## Environment file
 
 Production `.env` at `/opt/aqnas-xyz/.env` (never in git):
+
 ```
 APP_NAME=aqnas.xyz
 DEBUG=false
@@ -186,6 +189,7 @@ Staging URL: `http://localhost:8000` (Caddy not needed for local dev)
 ## Deploy script
 
 `deploy.sh` at project root:
+
 ```bash
 #!/bin/bash
 set -e
@@ -217,6 +221,7 @@ fi
 ## Health check
 
 After any deploy, verify:
+
 ```bash
 curl -I https://aqnas.xyz          # Check 200 OK
 curl -s https://aqnas.xyz | grep "AQNAS"  # Check content loads

@@ -2,7 +2,6 @@
 name: design-frontend
 description: Design and build a frontend page, section, or component for aqnas.xyz — visual direction, Jinja2 templates, HTMX wiring, and Aqnas voice copy.
 argument-hint: "<description of page or component> [--revise 'what to change']"
-model: claude-opus-4-6
 ---
 
 # Design frontend
@@ -10,6 +9,7 @@ model: claude-opus-4-6
 Build or modify: **$ARGUMENTS**
 
 Parse arguments:
+
 - Description: what to build or change
 - `--revise`: if present, this is an iteration on existing work — read current
   files first before proposing changes

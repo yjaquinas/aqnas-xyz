@@ -3,7 +3,6 @@ name: update-documents
 description: Update aqnas.xyz project documentation to reflect current codebase state — README, CLAUDE.md, and DEVELOPER_GUIDE.md.
 argument-hint: "[readme | claude | dev | all (default)]"
 allowed-tools: Bash(git log:*), Bash(git diff:*), Bash(git ls-files:*), Read, Write
-model: claude-sonnet-4-6
 ---
 
 # Update documents
@@ -11,6 +10,7 @@ model: claude-sonnet-4-6
 Update documentation for: **$ARGUMENTS**
 
 Parse arguments:
+
 - `readme` → README.md only
 - `claude` → CLAUDE.md only
 - `dev` → DEVELOPER_GUIDE.md only
@@ -34,6 +34,7 @@ any new routes or services added since last documentation update.
 ## Step 2 — Read current docs
 
 Read the files that will be updated. Identify:
+
 - Outdated sections (routes that changed, dependencies that were added)
 - Missing information (new patterns not yet documented)
 - Structural improvements needed
@@ -59,6 +60,7 @@ Ask: "Apply these updates? [y / revise / n]"
 ## Documentation standards
 
 **README.md** — for non-technical visitors and future users:
+
 - Simple language — a 10-year-old should understand what this site does
 - What aqnas.xyz is and what The Hunt/Forge/Strike means
 - How to run it locally: `uv sync` then `./run.sh`
@@ -67,6 +69,7 @@ Ask: "Apply these updates? [y / revise / n]"
 - Emojis welcome here
 
 **CLAUDE.md** — for Claude Code (this file lives at `.claude/CLAUDE.md` inside the project):
+
 - Project architecture and current state
 - Stack with actual versions (read from `pyproject.toml`)
 - Route map (keep in sync with actual routes)
@@ -76,6 +79,7 @@ Ask: "Apply these updates? [y / revise / n]"
 - No emojis
 
 **DEVELOPER_GUIDE.md** — for human developers, only non-obvious things:
+
 - Why WAL mode is enabled (concurrent reads during Caddy + uvicorn setup)
 - Why votes use IP deduplication instead of sessions (no auth in v1)
 - How HTMX partial detection works in this project

@@ -7,7 +7,6 @@ description: |
 tools:
   - Bash
   - Read
-model: claude-sonnet-4-6
 ---
 
 # Infrastructure monitor — aqnas.xyz

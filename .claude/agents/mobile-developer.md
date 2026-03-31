@@ -8,7 +8,6 @@ tools:
   - Read
   - Write
   - Edit
-model: claude-sonnet-4-6
 ---
 
 # Mobile developer — aqnas.xyz
@@ -27,6 +26,7 @@ is proven demand for a native mobile experience.
 ## What this agent will do when activated
 
 Build HXML templates for the aqnas.xyz Hyperview mobile client:
+
 - The Hunt screen (problem cards, vote interaction)
 - Submit problem screen
 - The Forge and Strike screens

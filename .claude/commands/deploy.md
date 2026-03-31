@@ -3,7 +3,6 @@ name: deploy
 description: Deploy aqnas.xyz to staging or production. Runs pre-deploy checklist, executes deploy, and verifies the site responds correctly.
 argument-hint: "staging | production"
 allowed-tools: Bash(git:*), Bash(systemctl:*), Bash(curl:*), Bash(journalctl:*), Read
-model: claude-sonnet-4-6
 ---
 
 # Deploy
@@ -58,6 +57,7 @@ curl -sf http://localhost:8000 | grep -q "AQNAS" && echo "Staging OK" || echo "S
 ```
 
 After staging deploy:
+
 ```
 Staging deployed: http://localhost:8000
 Verify the site looks correct before deploying to production.
@@ -96,6 +96,7 @@ sleep 3
 ```
 
 Verify after deploy:
+
 ```bash
 # Service running
 systemctl is-active aqnas-web
