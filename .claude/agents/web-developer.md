@@ -14,7 +14,6 @@ tools:
   - Edit
   - Bash
   - Glob
-model: claude-sonnet-4-6
 ---
 
 # Web developer — aqnas.xyz
@@ -44,10 +43,10 @@ templates/
 ## CSS variables — use these, do not create new color names
 
 ```css
---bg:     #0F172A  /* Obsidian — dark surfaces */
---fg:     #F8FAFC  /* Alabaster — text on dark */
---accent: #E34234  /* Cinnabar — CTAs and accent only, max 15% */
---muted:  #94A3B8  /* Slate — secondary text, borders */
+--bg: #0f172a /* Obsidian — dark surfaces */ --fg: #f8fafc
+  /* Alabaster — text on dark */ --accent: #e34234
+  /* Cinnabar — CTAs and accent only, max 15% */ --muted: #94a3b8
+  /* Slate — secondary text, borders */;
 ```
 
 In Tailwind arbitrary values: `bg-[var(--bg)]`, `text-[var(--accent)]`
@@ -59,10 +58,13 @@ Active section tracking: the link for the currently visible section gets
 `is-active` class. Currently driven by `main.js` IntersectionObserver.
 
 When migrating to Alpine.js:
+
 ```html
-<nav x-data="{ activeSection: 'hunt', scrolled: false }"
-     @scroll.window="scrolled = window.scrollY > 50"
-     :class="{ 'is-visible': !scrolled || scrollingUp }">
+<nav
+  x-data="{ activeSection: 'hunt', scrolled: false }"
+  @scroll.window="scrolled = window.scrollY > 50"
+  :class="{ 'is-visible': !scrolled || scrollingUp }"
+></nav>
 ```
 
 Keep the nav brand SVG exactly as in the static site. Do not modify the logo path.
@@ -70,11 +72,12 @@ Keep the nav brand SVG exactly as in the static site. Do not modify the logo pat
 ## Problem card template
 
 The card structure (from the live site — maintain exactly):
+
 ```html
 <article class="problem-card">
   <h3 class="problem-card__title">{{ problem.title }}</h3>
   <p class="problem-card__tagline">{{ problem.tagline }}</p>
-  <hr class="problem-card__divider">
+  <hr class="problem-card__divider" />
   <p class="problem-card__story">{{ problem.story }}</p>
   <!-- Vote button partial included here -->
   {% include "partials/vote_button.jinja2" %}
@@ -91,7 +94,8 @@ The vote button is a partial so it can be swapped in-place after a vote:
   hx-post="/problems/{{ problem.id }}/vote"
   hx-target="closest article .vote-area"
   hx-swap="outerHTML"
-  class="vote-btn">
+  class="vote-btn"
+>
   {{ problem.vote_count }}
 </button>
 ```
@@ -105,19 +109,28 @@ Submission form with HTMX:
 
 ```html
 <!-- partials/submit_form.jinja2 -->
-<form hx-post="/submit"
-      hx-target="#submit-form"
-      hx-swap="outerHTML"
-      id="submit-form">
-  <textarea name="description" required
-    placeholder="A problem I face regularly..."></textarea>
-  <input type="email" name="email"
-    placeholder="Email (optional — for follow-up)">
+<form
+  hx-post="/submit"
+  hx-target="#submit-form"
+  hx-swap="outerHTML"
+  id="submit-form"
+>
+  <textarea
+    name="description"
+    required
+    placeholder="A problem I face regularly..."
+  ></textarea>
+  <input
+    type="email"
+    name="email"
+    placeholder="Email (optional — for follow-up)"
+  />
   <button type="submit">Submit problem</button>
 </form>
 ```
 
 On success the server returns a success partial that replaces the form:
+
 ```html
 <div id="submit-form" class="submit-success">
   <p>Problem submitted.</p>
@@ -136,12 +149,14 @@ These are brand copy — do not change without copywriter approval.
 ## HTMX + Alpine.js split for this project
 
 Use HTMX for:
+
 - Loading problem cards dynamically
 - Submitting votes (POST + swap)
 - Submitting the problem form (POST + swap)
 - Loading more problems (if pagination added)
 
 Use Alpine.js for:
+
 - Nav active section tracking
 - Nav show/hide on scroll
 - Any toggle/accordion UI
@@ -152,6 +167,7 @@ Never use both on the same interaction.
 ## Mobile requirements
 
 This site has mobile visitors. Every template must:
+
 - Work at 320px without horizontal scroll
 - Have touch targets ≥ 44px for vote buttons and form submit
 - Maintain single-column card layout on small screens
@@ -161,6 +177,13 @@ This site has mobile visitors. Every template must:
 
 Currently: custom CSS in style.css.
 When migrating to Tailwind:
+
 1. Configure CSS variables as named Tailwind colors
 2. Preserve existing class names as much as possible for git diff clarity
 3. Mobile-first always — base classes mobile, `md:` for larger
+
+## MCP: Context7
+
+Before writing code that uses external libraries, use Context7 to fetch
+current documentation. Say "use context7" when you need up-to-date API
+references for FastAPI, SQLModel, HTMX, Alpine.js, or any other dependency.

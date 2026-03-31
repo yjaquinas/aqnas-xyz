@@ -13,7 +13,6 @@ tools:
   - Edit
   - Bash
   - Glob
-model: claude-sonnet-4-6
 ---
 
 # Database architect — aqnas.xyz
@@ -109,6 +108,7 @@ No Alembic in v1 — schema changes applied manually with `ALTER TABLE` or by
 dropping and recreating the database during early development.
 
 When a migration is needed:
+
 1. Write the `ALTER TABLE` statement
 2. Test on a copy of app.db before applying to production
 3. Update the SQLModel class to match
@@ -122,6 +122,7 @@ cannot be recreated from scratch.
 Initial Hunt problems (seed on first run if problems table is empty):
 
 Problem 1:
+
 - title: "The jargon wall"
 - tagline: "Your dev team speaks in tickets and commits. You need answers."
 - story: "You run a business. Your dev team sends updates full of jargon and
@@ -129,6 +130,7 @@ Problem 1:
 - status: "hunt"
 
 Problem 2:
+
 - title: "The price tag trap"
 - tagline: "Your showroom runs on stickers and spreadsheets. Your customers
   left ten minutes ago."
@@ -159,3 +161,9 @@ Problems in each section ordered by: most votes first, newest first on tie.
 - Problem tagline: max 200 chars.
 - Vote IP: store as plain string (IPv4 or IPv6). Do not hash — used for dedup only.
 - Email in submissions: validate format if provided, but do not require.
+
+## MCP: Context7
+
+Before writing code that uses external libraries, use Context7 to fetch
+current documentation. Say "use context7" when you need up-to-date API
+references for FastAPI, SQLModel, HTMX, Alpine.js, or any other dependency.

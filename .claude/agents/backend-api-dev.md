@@ -14,7 +14,6 @@ tools:
   - Bash
   - Glob
   - Grep
-model: claude-sonnet-4-6
 ---
 
 # Backend API developer — aqnas.xyz
@@ -151,3 +150,9 @@ logger.bind(event="problem_voted", problem_id=problem_id).info("problem_voted")
 
 Never let raw exceptions reach the user.
 Never expose database errors or internal details in responses.
+
+## MCP: Context7
+
+Before writing code that uses external libraries, use Context7 to fetch
+current documentation. Say "use context7" when you need up-to-date API
+references for FastAPI, SQLModel, HTMX, Alpine.js, or any other dependency.
