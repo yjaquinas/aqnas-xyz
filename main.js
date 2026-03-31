@@ -45,9 +45,11 @@
   nav.querySelectorAll('.nav__link[href^="#"]').forEach((link) => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
-      const target = document.querySelector(link.getAttribute('href'));
+      const href = link.getAttribute('href');
+      const target = document.querySelector(href);
       if (target) {
         target.scrollIntoView({ behavior: 'smooth' });
+        history.pushState(null, '', href);
       }
     });
   });
@@ -55,19 +57,28 @@
   /* Active nav link based on visible section */
   const sections = document.querySelectorAll('.section[id]');
   const navLinks = document.querySelectorAll('.nav__link[data-section]');
+  const hero = document.querySelector('.hero');
 
   const sectionObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          const id = entry.target.id;
-          navLinks.forEach((link) => {
-            link.classList.toggle('is-active', link.dataset.section === id);
-          });
+          if (entry.target === hero) {
+            /* Hero is dominant — clear active state and reset URL */
+            navLinks.forEach((link) => link.classList.remove('is-active'));
+            history.replaceState(null, '', window.location.pathname);
+          } else {
+            const id = entry.target.id;
+            navLinks.forEach((link) => {
+              link.classList.toggle('is-active', link.dataset.section === id);
+            });
+            history.replaceState(null, '', '#' + id);
+          }
         }
       });
     },
     { rootMargin: '-20% 0px -60% 0px' }
   );
+  if (hero) sectionObserver.observe(hero);
   sections.forEach((s) => sectionObserver.observe(s));
 })();
