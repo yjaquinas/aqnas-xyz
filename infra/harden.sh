@@ -84,7 +84,7 @@ set_sshd_option "PermitRootLogin" "prohibit-password"
 
 # Validate config before restarting
 sshd -t
-systemctl restart sshd
+systemctl restart ssh
 echo "  Password authentication disabled. Key-based auth only."
 
 # --------------------------------------------------------------------------
