@@ -3,6 +3,8 @@
 # Called by GitHub Actions via SSH or manually on the server.
 set -euo pipefail
 
+export PATH="$HOME/.local/bin:$PATH"
+
 APP_DIR="/opt/aqnas/app"
 HEALTH_URL="http://127.0.0.1:8000/health"
 HEALTH_TIMEOUT=10

@@ -21,6 +21,5 @@ jobs:
           host: ${{ secrets.SERVER_HOST }}
           username: deploy
           key: ${{ secrets.DEPLOY_KEY }}
-          script_stop: true
           command_timeout: 3m
           script: /opt/aqnas/app/deploy.sh
