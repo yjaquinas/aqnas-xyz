@@ -1,0 +1,26 @@
+{% extends "base.jinja2" %}
+
+{% block content %}
+<main>
+  {% set section_id = "gap" %}
+  {% set section_label = "The Gap" %}
+  {% set section_title = "Problems on the Radar" %}
+  {% set section_empty = "No problems spotted yet. We're watching." %}
+  {% set problems = gap_problems %}
+  {% include "partials/section.jinja2" %}
+
+  {% set section_id = "forge" %}
+  {% set section_label = "The Forge" %}
+  {% set section_title = "Solutions Being Delivered" %}
+  {% set section_empty = "Nothing on the anvil. The fire is lit and waiting." %}
+  {% set problems = forge_problems %}
+  {% include "partials/section.jinja2" %}
+
+  {% set section_id = "strike" %}
+  {% set section_label = "The Strike" %}
+  {% set section_title = "Problems Solved" %}
+  {% set section_empty = "Nothing shipped yet. Strikes that matter take time to land." %}
+  {% set problems = strike_problems %}
+  {% include "partials/section.jinja2" %}
+</main>
+{% endblock %}

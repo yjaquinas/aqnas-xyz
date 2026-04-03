@@ -1,0 +1,15 @@
+<section id="{{ section_id }}" class="section">
+  <div class="section__header">
+    <p class="section__label">{{ section_label }}</p>
+    <h2 class="section__title">{{ section_title }}</h2>
+  </div>
+  <div class="section__grid">
+    {% if problems %}
+      {% for problem in problems %}
+        {% include "partials/problem_card.jinja2" %}
+      {% endfor %}
+    {% else %}
+      <p class="section__empty">{{ section_empty }}</p>
+    {% endif %}
+  </div>
+</section>

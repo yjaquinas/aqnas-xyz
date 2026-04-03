@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AQNAS Board</title>
+
+  <!-- Same fonts as public site -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+
+  <!-- Reuse CSS vars from main stylesheet, plus admin-specific styles -->
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="/static/admin.css" />
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <h1 class="admin-header__title">AQNAS Board</h1>
+    <a href="/" class="admin-header__link" target="_blank">View site &rarr;</a>
+  </header>
+
+  <!-- Create form -->
+  <form class="admin-create"
+        hx-post="/admin/problems"
+        hx-target="#gap-cards"
+        hx-swap="beforeend"
+        hx-on::after-request="if(event.detail.successful) this.reset()">
+    <input type="text" name="title" placeholder="Problem title" required maxlength="120" class="admin-create__input" />
+    <input type="text" name="tagline" placeholder="Tagline" required maxlength="200" class="admin-create__input" />
+    <textarea name="story" placeholder="The story..." required rows="2" class="admin-create__textarea"></textarea>
+    <button type="submit" class="admin-create__btn">Add to Gap</button>
+  </form>
+
+  <!-- Kanban board -->
+  <div class="admin-board">
+    <!-- Gap column -->
+    <div class="admin-column" data-status="gap">
+      <p class="admin-column__label">The Gap</p>
+      <div class="admin-column__cards" id="gap-cards">
+        {% for problem in gap_problems %}
+          {% include "admin/partials/board_card.jinja2" %}
+        {% endfor %}
+      </div>
+      {% if not gap_problems %}
+        <p class="admin-column__empty">No problems spotted yet.</p>
+      {% endif %}
+    </div>
+
+    <!-- Forge column -->
+    <div class="admin-column" data-status="forge">
+      <p class="admin-column__label">The Forge</p>
+      <div class="admin-column__cards" id="forge-cards">
+        {% for problem in forge_problems %}
+          {% include "admin/partials/board_card.jinja2" %}
+        {% endfor %}
+      </div>
+      {% if not forge_problems %}
+        <p class="admin-column__empty">Nothing on the anvil.</p>
+      {% endif %}
+    </div>
+
+    <!-- Strike column -->
+    <div class="admin-column" data-status="strike">
+      <p class="admin-column__label">The Strike</p>
+      <div class="admin-column__cards" id="strike-cards">
+        {% for problem in strike_problems %}
+          {% include "admin/partials/board_card.jinja2" %}
+        {% endfor %}
+      </div>
+      {% if not strike_problems %}
+        <p class="admin-column__empty">Nothing shipped yet.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+  <script src="/static/vendor/Sortable.min.js"></script>
+  <script src="/static/admin.js"></script>
+</body>
+</html>

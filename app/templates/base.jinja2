@@ -42,7 +42,7 @@
 
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -53,7 +53,7 @@
     />
 
     <!-- Styles -->
-    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/static/style.css" />
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -66,24 +66,13 @@
         "slogan": "Notice the gap. Forge solutions. Strike."
       }
     </script>
+    {% block head_extra %}{% endblock %}
   </head>
   <body>
     <!-- ====== NAV ====== -->
     <nav class="nav" id="nav">
       <a href="#" class="nav__brand" aria-label="Back to top">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 50 60"
-          width="24"
-          height="29"
-          aria-hidden="true"
-        >
-          <path
-            d="M 0 60 L 0 15 L 15 0 L 35 0 L 50 15 L 50 60 L 35 60 L 35 25 L 15 25 L 15 60 Z"
-            fill="#F8FAFC"
-          />
-          <rect x="20" y="35" width="10" height="25" fill="#E34234" />
-        </svg>
+        <img src="/static/icons/logo-dark-bg.svg" width="24" height="29" alt="" aria-hidden="true" />
       </a>
       <div class="nav__links">
         <a href="#gap" class="nav__link" data-section="gap">The Gap</a>
@@ -94,18 +83,7 @@
 
     <!-- ====== HERO ====== -->
     <header class="hero">
-      <svg
-        class="hero__logo"
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 50 60"
-        aria-hidden="true"
-      >
-        <path
-          d="M 0 60 L 0 15 L 15 0 L 35 0 L 50 15 L 50 60 L 35 60 L 35 25 L 15 25 L 15 60 Z"
-          fill="#F8FAFC"
-        />
-        <rect x="20" y="35" width="10" height="25" fill="#E34234" />
-      </svg>
+      <img class="hero__logo" src="/static/icons/logo-dark-bg.svg" alt="" aria-hidden="true" />
 
       <h1 class="hero__wordmark">AQNAS</h1>
       <p class="hero__tagline">
@@ -129,59 +107,18 @@
       </a>
     </header>
 
-    <!-- ====== THE GAP ====== -->
-    <main>
-      <section id="gap" class="section">
-        <div class="section__header">
-          <p class="section__label">The Gap</p>
-          <h2 class="section__title">Problems on the Radar</h2>
-        </div>
-        <div class="section__grid">
-          <article class="problem-card">
-            <h3 class="problem-card__title">The jargon wall</h3>
-            <p class="problem-card__tagline">Your dev team speaks in tickets and commits. You need answers.</p>
-            <hr class="problem-card__divider" />
-            <p class="problem-card__story">You run a business. Your dev team sends updates full of jargon and ticket numbers. You have ten seconds — you need a scoreboard, not a lab report.</p>
-          </article>
-          <article class="problem-card">
-            <h3 class="problem-card__title">The price tag trap</h3>
-            <p class="problem-card__tagline">Your showroom runs on stickers and spreadsheets. Your customers left ten minutes ago.</p>
-            <hr class="problem-card__divider" />
-            <p class="problem-card__story">You run a showroom. Every price change means peeling off stickers and slapping on new ones. Customers browse, walk out, and buy online. Your foot traffic is a revolving door — and nothing is making them stay.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- ====== THE FORGE ====== -->
-      <section id="forge" class="section">
-        <div class="section__header">
-          <p class="section__label">The Forge</p>
-          <h2 class="section__title">Solutions Being Delivered</h2>
-        </div>
-        <div class="section__grid">
-          <p class="section__empty">Nothing on the anvil. The fire is lit and waiting.</p>
-        </div>
-      </section>
-
-      <!-- ====== THE STRIKE ====== -->
-      <section id="strike" class="section">
-        <div class="section__header">
-          <p class="section__label">The Strike</p>
-          <h2 class="section__title">Problems Solved</h2>
-        </div>
-        <div class="section__grid">
-          <p class="section__empty">Nothing shipped yet. Strikes that matter take time to land.</p>
-        </div>
-      </section>
-    </main>
+    <!-- ====== CONTENT ====== -->
+    {% block content %}{% endblock %}
 
     <!-- ====== FOOTER ====== -->
     <footer class="footer">
       <p class="footer__vision">Notice the gap. Forge solutions. Strike.</p>
       <hr class="footer__divider" />
+      <p class="footer__copy">aqnas@aqnas.xyz</p>
       <p class="footer__copy">&copy; 2026 AQNAS</p>
     </footer>
 
-    <script src="/main.js"></script>
+    <script src="/static/main.js"></script>
+    {% block scripts_extra %}{% endblock %}
   </body>
 </html>

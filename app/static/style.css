@@ -192,49 +192,6 @@ h1, h2, h3 {
   60% { transform: translateY(3px); }
 }
 
-/* --- Scroll hint (reusable across sections) --- */
-.scroll-hint {
-  position: absolute;
-  bottom: var(--spacing-md);
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  opacity: 0.4;
-  transition: opacity 0.3s;
-  text-decoration: none;
-}
-
-.scroll-hint:hover {
-  opacity: 0.7;
-}
-
-.scroll-hint span {
-  font-size: 0.75rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--slate);
-}
-
-.scroll-hint svg {
-  width: 20px;
-  height: 20px;
-  stroke: var(--slate);
-  animation: bounce 2s infinite;
-}
-
-.scroll-hint--up svg {
-  animation: bounce-up 2s infinite;
-}
-
-@keyframes bounce-up {
-  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-  40% { transform: translateY(-6px); }
-  60% { transform: translateY(-3px); }
-}
-
 /* --- Sections (Gap / Forge / Strike) --- */
 .section {
   position: relative;
@@ -247,50 +204,6 @@ h1, h2, h3 {
   max-width: var(--max-width);
   margin: 0 auto;
   scroll-margin-top: 3.5rem;
-}
-
-/* --- Section backgrounds (full-bleed wrappers) --- */
-.section-wrap {
-  position: relative;
-}
-
-.section-wrap--gap {
-  background-color: var(--alabaster);
-}
-
-.section-wrap--forge {
-  background-color: var(--obsidian);
-}
-
-.section-wrap--strike {
-  background-color: var(--alabaster-dim);
-}
-
-/* --- Dark section overrides (Forge) --- */
-.section-wrap--forge .section__title {
-  color: var(--alabaster);
-}
-
-.section-wrap--forge .section__empty {
-  color: var(--slate);
-}
-
-.section-wrap--forge .problem-card {
-  background: var(--surface-dark);
-  border-color: var(--border-dark);
-}
-
-.section-wrap--forge .problem-card:hover {
-  border-color: var(--slate);
-}
-
-.section-wrap--forge .problem-card__title,
-.section-wrap--forge .problem-card__tagline {
-  color: var(--alabaster);
-}
-
-.section-wrap--forge .problem-card__story {
-  color: var(--slate);
 }
 
 .section__header {
@@ -328,10 +241,6 @@ h1, h2, h3 {
   font-style: italic;
   font-size: 0.9375rem;
   padding: var(--spacing-lg) 0;
-}
-
-.section-wrap--forge .section__empty {
-  color: var(--slate);
 }
 
 .problem-card {

@@ -1,0 +1,10 @@
+<div class="admin-card" data-id="{{ problem.id }}">
+  <h3 class="admin-card__title">{{ problem.title }}</h3>
+  <p class="admin-card__tagline">{{ problem.tagline }}</p>
+  <button class="admin-card__delete"
+    hx-delete="/admin/problems/{{ problem.id }}"
+    hx-confirm="Delete '{{ problem.title }}'?"
+    hx-target="closest .admin-card"
+    hx-swap="outerHTML"
+    aria-label="Delete">&times;</button>
+</div>
