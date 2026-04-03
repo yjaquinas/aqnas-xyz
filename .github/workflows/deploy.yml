@@ -22,4 +22,6 @@ jobs:
           username: deploy
           key: ${{ secrets.DEPLOY_KEY }}
           command_timeout: 3m
-          script: /opt/aqnas/app/deploy.sh
+          script: |
+            export PATH="$HOME/.local/bin:$PATH"
+            /opt/aqnas/app/deploy.sh
