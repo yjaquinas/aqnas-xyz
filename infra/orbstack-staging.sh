@@ -122,12 +122,12 @@ else
 fi
 
 # Copy systemd unit
-if [[ -f "$INFRA_DIR/aqnas-web.service" ]]; then
-    cp "$INFRA_DIR/aqnas-web.service" /etc/systemd/system/aqnas-web.service
+if [[ -f "$INFRA_DIR/aqnas.service" ]]; then
+    cp "$INFRA_DIR/aqnas.service" /etc/systemd/system/aqnas.service
     systemctl daemon-reload
-    echo "  aqnas-web.service installed and daemon reloaded."
+    echo "  aqnas.service installed and daemon reloaded."
 else
-    echo "  Warning: $INFRA_DIR/aqnas-web.service not found, skipping."
+    echo "  Warning: $INFRA_DIR/aqnas.service not found, skipping."
 fi
 
 # Copy backup cron
@@ -148,6 +148,6 @@ echo ""
 echo "Next steps:"
 echo "  1. cd /opt/aqnas/app && uv sync"
 echo "  2. For local dev (no Caddy):  uv run uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload"
-echo "  3. For full staging (Caddy):  sudo systemctl start caddy && sudo systemctl start aqnas-web"
+echo "  3. For full staging (Caddy):  sudo systemctl start caddy && sudo systemctl start aqnas"
 echo ""
 echo "Note: Caddy TLS will not work locally. For staging, use http://localhost:8000 directly."

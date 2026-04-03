@@ -23,4 +23,4 @@ jobs:
           key: ${{ secrets.DEPLOY_KEY }}
           script_stop: true
           command_timeout: 3m
-          script: /opt/aqnas/deploy.sh
+          script: /opt/aqnas/app/deploy.sh

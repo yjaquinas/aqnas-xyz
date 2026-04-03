@@ -26,8 +26,8 @@ uv sync --frozen
 # --------------------------------------------------------------------------
 # 3. Restart the application service
 # --------------------------------------------------------------------------
-echo "[3/3] Restarting aqnas-web service..."
-sudo systemctl restart aqnas-web
+echo "[3/3] Restarting aqnas service..."
+sudo systemctl restart aqnas
 
 # --------------------------------------------------------------------------
 # 4. Post-deploy health check
@@ -54,7 +54,7 @@ done
 echo ""
 echo "=== Deploy FAILED — health check did not return 200 ==="
 echo "Diagnostics:"
-echo "  systemctl status aqnas-web"
-echo "  journalctl -u aqnas-web -n 50 --no-pager"
-systemctl status aqnas-web --no-pager || true
+echo "  systemctl status aqnas"
+echo "  journalctl -u aqnas -n 50 --no-pager"
+systemctl status aqnas --no-pager || true
 exit 1
