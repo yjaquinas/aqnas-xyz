@@ -1,0 +1,9 @@
+# /etc/cron.d/aqnas-backup
+# SQLite backup every 6 hours for aqnas.xyz
+# Install: sudo cp /opt/aqnas/app/infra/backup-cron /etc/cron.d/aqnas-backup
+
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+MAILTO=""
+
+0 */6 * * * aqnas /opt/aqnas/infra/backup.sh >> /var/log/aqnas-backup.log 2>&1

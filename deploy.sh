@@ -1,0 +1,60 @@
+#!/bin/bash
+# deploy.sh — Deploy aqnas.xyz from main branch
+# Called by GitHub Actions via SSH or manually on the server.
+set -euo pipefail
+
+APP_DIR="/opt/aqnas/app"
+HEALTH_URL="http://127.0.0.1:8000/health"
+HEALTH_TIMEOUT=10
+HEALTH_RETRIES=5
+
+echo "=== Deploying aqnas.xyz ==="
+
+# --------------------------------------------------------------------------
+# 1. Pull latest code
+# --------------------------------------------------------------------------
+echo "[1/3] Pulling latest from main..."
+cd "$APP_DIR"
+git pull origin main
+
+# --------------------------------------------------------------------------
+# 2. Install/update dependencies
+# --------------------------------------------------------------------------
+echo "[2/3] Syncing dependencies..."
+uv sync --frozen
+
+# --------------------------------------------------------------------------
+# 3. Restart the application service
+# --------------------------------------------------------------------------
+echo "[3/3] Restarting aqnas-web service..."
+sudo systemctl restart aqnas-web
+
+# --------------------------------------------------------------------------
+# 4. Post-deploy health check
+# --------------------------------------------------------------------------
+echo "Running health check..."
+
+attempt=0
+while [[ $attempt -lt $HEALTH_RETRIES ]]; do
+    attempt=$((attempt + 1))
+    sleep 2
+
+    http_code=$(curl -s -o /dev/null -w "%{http_code}" --max-time "$HEALTH_TIMEOUT" "$HEALTH_URL" 2>/dev/null || echo "000")
+
+    if [[ "$http_code" == "200" ]]; then
+        echo "Health check passed (HTTP $http_code) on attempt $attempt."
+        echo ""
+        echo "=== Deploy successful ==="
+        exit 0
+    fi
+
+    echo "  Attempt $attempt/$HEALTH_RETRIES: HTTP $http_code (waiting...)"
+done
+
+echo ""
+echo "=== Deploy FAILED — health check did not return 200 ==="
+echo "Diagnostics:"
+echo "  systemctl status aqnas-web"
+echo "  journalctl -u aqnas-web -n 50 --no-pager"
+systemctl status aqnas-web --no-pager || true
+exit 1
