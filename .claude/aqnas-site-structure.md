@@ -15,22 +15,22 @@ templates, copy, routes, or database values.
 
 ## Navigation
 
-Fixed top nav. Auto-hides on scroll down, reappears on scroll up.
+Fixed top nav (`position: fixed`, `z-index: 100`). Semi-transparent obsidian
+background with backdrop blur.
 - Left: arch/anvil SVG logo (links to `#` / top of page)
 - Right: three links → The Gap / The Forge / The Strike
-- Active state: Cinnabar color on the link for currently visible section
+- Active state: `is-active` class set via IntersectionObserver in `static/main.js`
 
-Nav CSS class: `.nav` with `.is-visible` toggled by scroll behavior.
-Active link class: `.nav__link.is-active`
+Active link class: `.nav__link.is-active` (Alabaster text + Cinnabar bottom border)
 
 ## Hero section
 
 Full viewport height. Centered content:
-1. Logo mark SVG (larger version)
+1. Logo mark SVG (larger version, `width` set by CSS)
 2. AQNAS wordmark (`<h1 class="hero__wordmark">`)
-3. Tagline: "Notice the gap. Forge solutions. Strike."
-4. `<hr class="hero__accent">` — Cinnabar horizontal rule (the one strike)
-5. Scroll hint link
+3. Tagline: "Notice the gap. Forge solutions. Strike." (line-broken)
+4. `<hr class="hero__accent">` — Cinnabar horizontal rule
+5. Scroll hint link → scrolls to `#gap`
 
 Do not modify the hero tagline. It is brand copy.
 
@@ -47,10 +47,8 @@ Every problem card follows this exact structure:
 </article>
 ```
 
-- Title: punchy, specific, named frustration ("The jargon wall")
-- Tagline: cost or context in one line (Slate color, smaller)
-- Divider: Slate `<hr>`
-- Story: concrete scene paragraph, third person
+Cards start `opacity: 0; transform: translateY(20px)` and reveal via
+IntersectionObserver adding `.is-visible` (staggered with `transitionDelay`).
 
 ## Section structure
 
@@ -66,38 +64,61 @@ Every problem card follows this exact structure:
 </section>
 ```
 
+Full-bleed background wrappers: `.section-wrap--gap` (Alabaster),
+`.section-wrap--forge` (Obsidian, dark theme overrides), `.section-wrap--strike` (Alabaster-dim).
+
 Empty state text (use exactly — brand copy):
 - Forge: "Nothing on the anvil. The fire is lit and waiting."
 - Strike: "Nothing shipped yet. Strikes that matter take time to land."
 
-## CSS variables
+## CSS variables (actual names in `static/style.css`)
 
 ```css
---bg:     #0F172A  /* Obsidian */
---fg:     #F8FAFC  /* Alabaster */
---accent: #E34234  /* Cinnabar — max 15% of layout */
---muted:  #94A3B8  /* Slate */
+--obsidian:     #0F172A   /* dark background */
+--cinnabar:     #E34234   /* accent — max 15% of layout */
+--alabaster:    #F8FAFC   /* light text / light background */
+--slate:        #94A3B8   /* muted text */
+--border:       #E2E8F0   /* card borders (light theme) */
+--alabaster-dim: #F1F5F9  /* Strike section background */
+--surface-dark: #1E293B   /* card background in dark sections */
+--border-dark:  #334155   /* card borders in dark sections */
+--slate-mid:    #64748B   /* empty state text */
 ```
 
-Use these variables. Never hardcode color hex values in templates.
-In Tailwind: `bg-[var(--bg)]`, `text-[var(--accent)]`.
+Font stacks: `--font-heading: 'Space Grotesk'`, `--font-body: 'Inter'`
 
 ## Logo SVG (do not modify)
 
 Used at two sizes:
 - Nav: `width="24" height="29"`
-- Hero: larger (set by CSS)
+- Hero: CSS-controlled (80px default, 100px at 1024px+)
 
 SVG path and rect are fixed. Any logo modifications require brand-designer approval.
 
-## Current template files (static → migration target)
+## Current template files
 
-Current (static):
-- `index.html` — single file, all three sections
-- `style.css` — CSS custom properties + all styles
-- `main.js` — nav active state, IntersectionObserver
+```
+app/templates/
+├── base.jinja2                     — layout (head, nav, hero, footer)
+├── pages/
+│   └── index.jinja2                — public page (extends base)
+├── partials/
+│   ├── section.jinja2              — parameterized section (Gap/Forge/Strike)
+│   └── problem_card.jinja2         — single problem card
+└── admin/
+    ├── board.jinja2                — kanban board (standalone)
+    └── partials/
+        └── board_card.jinja2       — admin card with delete button
 
-Target (FastAPI migration):
-- `templates/base.jinja2` — base layout
-- `templates/pages/index.jinja2` — full page
-- `templates/partials/*.jinja2` — fragments for HTMX
+app/static/
+├── icons/
+│   └── logo-dark-bg.svg            — arch/anvil mark (Alabaster arch, for dark bg)
+├── favicon.svg                     — arch/anvil mark (Obsidian arch, for light bg)
+├── og-image.png
+├── style.css
+├── admin.css
+├── main.js
+├── admin.js
+└── vendor/
+    └── Sortable.min.js
+```

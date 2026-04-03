@@ -6,10 +6,10 @@ description: Apply when working on deployment, server configuration, systemd, Ca
 
 ## Current state
 
-Live: https://aqnas.xyz on Cloudflare Pages (static HTML/CSS/JS)
-Migration target: Oracle Cloud Ubuntu 24.04 with FastAPI backend
+Live: https://aqnas.xyz on Oracle Cloud Ubuntu 24.04 (Arm)
+Stack: FastAPI + Caddy + systemd + SQLite WAL
 
-## Target topology
+## Topology
 
 ```
 Internet → Cloudflare DNS → Oracle Cloud Ubuntu 24.04
@@ -18,118 +18,87 @@ Internet → Cloudflare DNS → Oracle Cloud Ubuntu 24.04
                              - Auto TLS via Let's Encrypt
                              - Reverse proxy to uvicorn
                              - Serves /static/ directly
+                             - X-Real-IP header forwarded
                                     ↓
                         uvicorn (127.0.0.1:8000)
                         - 2 workers
-                        - FastAPI app.main:app
+                        - app.main:app
 ```
 
 ## Server paths
 
-App root: `/opt/aqnas-xyz/`
-Database: `/opt/aqnas-xyz/app.db`
-Logs: `/opt/aqnas-xyz/logs/`
-Static files: `/opt/aqnas-xyz/app/static/`
-Env file: `/opt/aqnas-xyz/.env` (never in git)
-Caddy config: `/etc/caddy/Caddyfile`
-systemd unit: `/etc/systemd/system/aqnas-web.service`
+```
+/opt/aqnas/
+├── app/          → git repo (source code)
+├── data/         → app.db (SQLite, writable)
+├── backups/      → backup files (aqnas:aqnas)
+├── .env          → environment variables (never in git)
+└── infra/        → backup.sh (symlinked or copied)
 
-## systemd service name
+/etc/caddy/Caddyfile          → reverse proxy config
+/etc/systemd/system/aqnas-web.service
+/etc/cron.d/aqnas-backup      → SQLite backup every 6 hours
+/var/log/caddy/aqnas-access.log
+```
 
-`aqnas-web.service`
+## systemd service
 
-Commands:
+Service name: `aqnas-web.service`
+
 ```bash
-sudo systemctl start aqnas-web
-sudo systemctl stop aqnas-web
-sudo systemctl restart aqnas-web
-sudo systemctl status aqnas-web
+sudo systemctl start|stop|restart|status aqnas-web
 journalctl -u aqnas-web -f          # live logs
 journalctl -u aqnas-web -n 50       # last 50 lines
 ```
 
-## Caddy domain config
+## Caddy
 
 Primary: `aqnas.xyz` → reverse_proxy `127.0.0.1:8000`
 Redirect: `www.aqnas.xyz` → `https://aqnas.xyz` (permanent)
+Static: `/static/*` served directly by Caddy from `/opt/aqnas/app/app/static/` (bypasses FastAPI)
 
-Caddy handles TLS automatically. Never configure TLS manually.
-Caddy serves `/static/*` directly from the filesystem (faster than FastAPI).
-
-## Security headers (applied in Caddyfile)
-
-```
-X-Content-Type-Options: nosniff
-X-Frame-Options: DENY
-X-XSS-Protection: 1; mode=block
-Referrer-Policy: strict-origin-when-cross-origin
-Strict-Transport-Security: max-age=31536000; includeSubDomains
-```
+Security headers set in Caddyfile: CSP, nosniff, DENY framing,
+strict-origin-when-cross-origin referrer, HSTS with preload. Server header removed.
 
 ## Client IP extraction
 
-Caddy forwards real client IP via `X-Forwarded-For` header.
-Always use this function to extract IP — never `request.client.host` in production:
-
-```python
-def get_client_ip(request: Request) -> str:
-    forwarded = request.headers.get("X-Forwarded-For")
-    if forwarded:
-        return forwarded.split(",")[0].strip()
-    return request.client.host if request.client else "unknown"
-```
+Caddy forwards real client IP via `X-Real-IP` header (set in Caddyfile
+`header_up X-Real-IP {remote_host}`). The rate limiter in
+`app/rate_limit.py` reads this header. Never rely on
+`request.client.host` in production — it will always be `127.0.0.1`.
 
 ## OrbStack local staging
 
-Container name: `aqnas-dev`
-Base image: Ubuntu 24.04
-Projects mount: `~/projects/aqnas-xyz` (auto-mounted by OrbStack)
-Claude Code runs inside this container for project isolation.
+Container: `ubuntu-staging` (Ubuntu 24.04)
+Setup script: `infra/orbstack-staging.sh` (run as root inside container)
+Host repo at `/home/aquinas/aqnas` is auto-mounted, symlinked to `/opt/aqnas/app`
 
-Local dev URL: `http://localhost:8000` (no Caddy needed locally)
-Run: `./run.sh` (uvicorn --reload)
+Local dev: `./run.sh` → uvicorn --reload on `http://localhost:8000`
+Full staging: `systemctl start caddy && systemctl start aqnas-web`
 
-## DNS migration checklist (Cloudflare Pages → Oracle Cloud)
+## Deploy
 
-Run in this order to minimize downtime:
+Script: `deploy.sh` — called by GitHub Actions via SSH or manually on server.
 
-```
-[ ] 1. Oracle Cloud instance live and passing health checks
-[ ] 2. Caddy configured and serving on the server IP
-[ ] 3. FastAPI app running and responding to curl
-[ ] 4. Set DNS TTL to 60 seconds in Cloudflare
-[ ] 5. Add A record: aqnas.xyz → [oracle-ip], proxy OFF
-[ ] 6. Test at IP: curl http://[oracle-ip]
-[ ] 7. Wait for TTL propagation (~60s)
-[ ] 8. Enable Cloudflare proxy (orange cloud)
-[ ] 9. Verify HTTPS: curl -I https://aqnas.xyz
-[ ] 10. Restore TTL to 300 seconds
-[ ] 11. Disable / archive Cloudflare Pages project
-```
+Steps: `git pull` → `uv sync --frozen` → `systemctl restart aqnas-web` → health check loop (5 retries, 2s interval, checks `GET /health` for HTTP 200).
 
-## Deploy command
-
-```bash
-cd /opt/aqnas-xyz
-git pull origin main
-uv sync --frozen
-sudo systemctl restart aqnas-web
-sleep 2
-curl -sf https://aqnas.xyz | grep -q "AQNAS" && echo "OK" || echo "FAILED"
-```
-
-## Environment variables required in production .env
+## Environment variables (production .env)
 
 ```
-APP_NAME=aqnas.xyz
-DEBUG=false
-DATABASE_URL=sqlite:////opt/aqnas-xyz/app.db
-SECRET_KEY=[32-byte hex string]
-ADMIN_EMAIL=[notification recipient]
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_USER=[gmail address]
-SMTP_PASS=[app password]
+ADMIN_PASSWORD=[minimum 8 characters]
+DATABASE_URL=/opt/aqnas/data/app.db
 ```
 
-`DEBUG=false` is mandatory in production. `DEBUG=true` must never reach production.
+`ADMIN_PASSWORD` is validated at startup — app refuses to start if missing or
+under 8 characters. Global lockout activates after 10 failed attempts (15-minute
+cooldown). Additional env vars (SMTP, etc.) added as features require them.
+
+## VM hardening (already applied)
+
+`infra/harden.sh`: UFW (ports 22/80/443 only), fail2ban (SSH jail),
+password SSH disabled, unattended security upgrades.
+
+## Backup
+
+`infra/backup.sh`: SQLite `.backup` command → integrity check → rclone sync →
+prune local backups older than 7 days. Runs every 6 hours via cron.

@@ -14,28 +14,25 @@ The site tracks work across three stages:
 - **The Forge** — solutions being built
 - **The Strike** — problems solved and shipped
 
-## Problems on the radar
-
-### The jargon wall
-You run a business. Your dev team sends updates full of jargon and ticket numbers. You have ten seconds — you need a scoreboard, not a lab report.
-
-### The price tag trap
-You run a showroom. Every price change means peeling off stickers and slapping on new ones. Customers browse, walk out, and buy online. Your foot traffic is a revolving door — and nothing is making them stay.
-
-**Background:** Met with a showroom owner who needs a digital layer for physical retail — QR codes on price tags linking to product pages (prices update instantly), mobile checkout so customers pay on their phones without leaving, inventory sync with systems like Sellmate / Sabangnet / EasyAdmin, and review aggregation. Existing platforms like Cafe24 don't solve the offline-to-digital showroom problem. Key hurdles: customer education and building an admin system for store owners to manage products.
-
 ## Run locally
 
+Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
+
 ```sh
+export ADMIN_PASSWORD="your-password-at-least-8-characters"
 sh run.sh
 ```
 
-Opens a local server (Python `http.server`) at `localhost:8000`.
+Starts a FastAPI dev server (uvicorn --reload) at `localhost:8000`.
+
+## Admin
+
+Kanban board at `/admin/board` (HTTP Basic Auth). Drag cards between Gap / Forge / Strike columns. Create and delete cards from the board.
 
 ## Tech
 
-Static site — no build step, no dependencies.
+FastAPI + Jinja2 + HTMX + SortableJS, SQLite WAL, deployed on Oracle Cloud Ubuntu 24.04.
 
-- `index.html` — page structure
-- `style.css` — design system (BEM, CSS custom properties)
-- `main.js` — scroll reveal + nav behavior
+- `app/` — self-contained package (routes, templates, static, database)
+- `infra/` — Caddyfile, systemd unit, backup and hardening scripts
+- `deploy.sh` — production deploy (called by GitHub Actions on push to main)

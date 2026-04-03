@@ -15,6 +15,7 @@ description: Apply when writing any database code, SQLModel models, queries, mig
 | tagline | TEXT | NOT NULL, max 200 chars |
 | story | TEXT | NOT NULL |
 | status | TEXT | NOT NULL, default 'gap', CHECK IN ('gap','forge','strike') |
+| sort_order | INTEGER | NOT NULL, default 0 |
 | vote_count | INTEGER | NOT NULL, default 0 |
 | created_at | DATETIME | NOT NULL, default utcnow |
 
@@ -49,10 +50,10 @@ Admin promotes a submission to a Problem manually — they are never auto-promot
 
 ## Key query patterns
 
-Problems by section (ordered: most votes first, newest on tie):
+Problems by section (ordered by kanban sort_order):
 ```python
 select(Problem).where(Problem.status == status).order_by(
-    Problem.vote_count.desc(), Problem.created_at.desc()
+    Problem.sort_order
 )
 ```
 
@@ -78,24 +79,27 @@ select(Submission).where(Submission.reviewed == False).order_by(
 )
 ```
 
-## Database setup constants
+## Database setup
 
-```python
-DATABASE_URL = "sqlite:///./app.db"
-PRAGMA_WAL = "PRAGMA journal_mode=WAL"
-PRAGMA_FK  = "PRAGMA foreign_keys=ON"
-```
+Engine and session factory live in `app/database.py`. SQLite pragmas are applied
+via a SQLAlchemy `connect` event listener on every new connection:
 
-Both pragmas must be set at engine creation. Never remove them.
+- `journal_mode = WAL` (concurrent readers + single writer)
+- `busy_timeout = 5000` (retry instead of immediate SQLITE_BUSY)
+- `wal_autocheckpoint = 1000` (prevent unbounded WAL growth)
+- `journal_size_limit = 67108864` (64 MB WAL cap)
+- `foreign_keys = ON` (enforce referential integrity)
+
+WAL mode is verified after setting — logs a warning if the filesystem rejects it.
 
 ## Seed data
 
 The two existing Gap problems must be seeded on first run if the problems
-table is empty. Seed function runs in `app/init/database.py` after `create_all`.
+table is empty. Seed function runs in `app/database.py` after `create_all`.
 
 Check before seeding: `session.exec(select(func.count(Problem.id))).one() == 0`
 
-Seed titles: "The jargon wall" and "The price tag trap" (full data in db-architect agent).
+Seed titles: "The jargon wall" and "The price tag trap".
 
 ## Migration notes
 
