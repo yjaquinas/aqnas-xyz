@@ -24,19 +24,23 @@ App entrypoint: `app/main.py` → `app = FastAPI(...)` with lifespan hook.
 Docs/OpenAPI disabled. Static files mounted at `/static`.
 
 Routes implemented:
-- `GET /` → `templates/pages/index.html` (Jinja2Templates)
+- `GET /` → `templates/pages/index.jinja2` (problems from DB, grouped by status)
 - `GET /health` → `{"status": "ok"}`
-- `GET /admin/` → stub JSON response (Basic Auth protected)
+- `GET /admin/` → redirect to `/admin/board` (302, Basic Auth)
+- `GET /admin/board` → Kanban board page (Basic Auth)
+- `POST /admin/problems` → create problem card (HTMX only)
+- `PATCH /admin/problems/{id}/move` → move/reorder card (HTMX only)
+- `DELETE /admin/problems/{id}` → delete card (HTMX only)
 
-Not yet implemented (defined in CLAUDE.md):
-- `GET /problems` — problems list partial (HTMX) or JSON
-- `POST /problems/{id}/vote` — upvote (rate limit: 20/min)
-- `POST /submit` — new problem submission (rate limit: 5/hour)
-- `GET /admin/problems`, `GET /admin/submissions`, `PATCH /admin/problems/{id}/status`
+Not yet implemented:
+- `POST /problems/{id}/vote` (rate limit constant defined: 20/min)
+- `POST /submit` (rate limit constant defined: 5/hour)
 
-Auth: HTTP Basic via `app/auth.py`. Single password from `ADMIN_PASSWORD` env var (min 32 chars). Username ignored.
+Auth: HTTP Basic via `app/auth.py`. Single password from `ADMIN_PASSWORD` env var (min 8 chars). Username ignored. Brute-force lockout: 10 failures in 5 min → 15-min lockout. Constant-time comparison via `secrets.compare_digest`.
 
-Rate limiting: slowapi in `app/rate_limit.py`. Client IP from `X-Real-IP` header (set by Caddy). Limits defined but only applied to admin routes so far.
+CSRF: mutating admin routes require `HX-Request` header via `require_htmx_header` dependency.
+
+Rate limiting: slowapi in `app/rate_limit.py`. Client IP from `X-Real-IP` header (set by Caddy). Admin routes limited to 60/min. Vote/submit limits defined but routes not yet implemented.
 
 ## Patterns to follow
 

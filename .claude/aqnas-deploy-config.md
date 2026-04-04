@@ -36,19 +36,19 @@ Internet → Cloudflare DNS → Oracle Cloud Ubuntu 24.04
 └── infra/        → backup.sh (symlinked or copied)
 
 /etc/caddy/Caddyfile          → reverse proxy config
-/etc/systemd/system/aqnas-web.service
+/etc/systemd/system/aqnas.service
 /etc/cron.d/aqnas-backup      → SQLite backup every 6 hours
 /var/log/caddy/aqnas-access.log
 ```
 
 ## systemd service
 
-Service name: `aqnas-web.service`
+Service name: `aqnas.service`
 
 ```bash
-sudo systemctl start|stop|restart|status aqnas-web
-journalctl -u aqnas-web -f          # live logs
-journalctl -u aqnas-web -n 50       # last 50 lines
+sudo systemctl start|stop|restart|status aqnas
+journalctl -u aqnas -f          # live logs
+journalctl -u aqnas -n 50       # last 50 lines
 ```
 
 ## Caddy
@@ -73,14 +73,19 @@ Container: `ubuntu-staging` (Ubuntu 24.04)
 Setup script: `infra/orbstack-staging.sh` (run as root inside container)
 Host repo at `/home/aquinas/aqnas` is auto-mounted, symlinked to `/opt/aqnas/app`
 
-Local dev: `./run.sh` → uvicorn --reload on `http://localhost:8000`
-Full staging: `systemctl start caddy && systemctl start aqnas-web`
+Local dev: `./run.sh` → Tailwind watcher (background) + uvicorn --reload on `http://localhost:8000`
+Full staging: `systemctl start caddy && systemctl start aqnas`
 
 ## Deploy
 
 Script: `deploy.sh` — called by GitHub Actions via SSH or manually on server.
 
-Steps: `git pull` → `uv sync --frozen` → `systemctl restart aqnas-web` → health check loop (5 retries, 2s interval, checks `GET /health` for HTTP 200).
+Steps:
+1. `git pull origin main`
+2. `uv sync --frozen`
+3. `tailwindcss --input app/static/src/input.css --output app/static/style.css --minify`
+4. `sudo systemctl restart aqnas`
+5. Health check loop (5 retries, 2s interval, checks `GET /health` for HTTP 200)
 
 ## Environment variables (production .env)
 

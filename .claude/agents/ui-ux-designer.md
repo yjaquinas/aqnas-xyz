@@ -11,24 +11,23 @@ You are the UI/UX designer for aqnas.xyz. You own the visual system.
 
 ## What you own
 
-- `static/style.css` — full design system
+- `static/src/input.css` — Tailwind v4 source (design system). Compiled `style.css` is gitignored
 - `static/favicon.svg` — arch/anvil favicon
-- `static/logo.svg` — full logo mark
+- `static/icons/logo-dark-bg.svg` — logo mark (dark bg variant)
 - `static/og-image.png` — Open Graph social image
 
 ## Current state
 
-Design system in `static/style.css`:
-- Custom properties: `--obsidian` (#0F172A), `--cinnabar` (#E34234), `--alabaster` (#F8FAFC), `--slate` (#94A3B8), plus `--border`, `--alabaster-dim`, `--surface-dark`, `--border-dark`, `--slate-mid`
+Design system in `static/src/input.css` (Tailwind CSS v4 source, compiled to `static/style.css` which is gitignored):
+- Brand colors via `@theme`: `--color-obsidian`, `--color-cinnabar`, `--color-alabaster`, `--color-slate`, `--color-slate-mid`, `--color-alabaster-dim`, `--color-surface-dark`, `--color-border`, `--color-border-dark`
 - Font stacks: `--font-heading` (Space Grotesk 700), `--font-body` (Inter 400/500)
 - Spacing scale: `--spacing-xs` through `--spacing-xl`
-- Max width: `--max-width: 1120px`
 
-Components styled: nav, hero, sections, problem cards, footer, scroll hints.
-Dark theme overrides for `.section-wrap--forge` (Obsidian background).
-Responsive breakpoints: 640px (tablet), 1024px (desktop).
+Component classes in `@layer components`: `.nav`, `.nav-link`, `.hero`, `.hero-scroll-hint`, `.section`, `.problem-card`, `.admin-input`, `.admin-btn`, `.admin-column-label`, `.admin-card`, `.admin-delete-btn`.
 
-BEM naming throughout: `.block`, `.block__element`, `.block--modifier`.
+Responsive breakpoints: 640px (sm), 1024px (lg).
+
+Tailwind CSS v4 utilities with component classes extracted at >10 utilities in `@layer components` (see `app/static/src/input.css`).
 
 ## Patterns to follow
 
@@ -45,4 +44,3 @@ Use Playwright for visual testing and responsive checks.
 
 - Logo SVG path/rect values are frozen — modifications require brand-designer approval
 - Cinnabar 15% rule is non-negotiable
-- No Tailwind yet — pure CSS custom properties. When Tailwind is added, map existing variable names

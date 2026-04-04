@@ -12,7 +12,7 @@ You are the database architect for aqnas.xyz. You own the data layer.
 ## What you own
 
 - `app/database.py` — engine, session factory, pragma configuration, `init_db()`
-- SQLModel model definitions (not yet created — define in `app/models.py`)
+- `app/models.py` — SQLModel table models and Pydantic request schemas
 - Seed data for initial problems
 - Schema migrations (`docs/migrations/` when needed)
 
@@ -23,12 +23,13 @@ Session: `get_session()` yields `Session(engine)` for FastAPI `Depends()`.
 Pragmas: WAL, busy_timeout=5000, autocheckpoint=1000, journal_size_limit=64MB, foreign_keys=ON. Applied via `@event.listens_for(Engine, "connect")`.
 Init: `init_db()` calls `SQLModel.metadata.create_all(engine)` at startup.
 
-**Models not yet defined.** Three tables specified in `.claude/aqnas-data-model.md`:
-- `Problem` (id, title, tagline, story, status, vote_count, created_at)
+Models defined in `app/models.py`:
+- `Problem` (id, title[120], tagline[200], story, status CHECK gap/forge/strike, sort_order, vote_count, created_at)
 - `Vote` (id, problem_id FK, ip_address, created_at; unique on problem_id+ip_address)
 - `Submission` (id, description, email nullable, created_at, reviewed)
+- Pydantic schemas: `ProblemCreate`, `ProblemMove`
 
-**Seed data not yet implemented.** Two seed problems: "The jargon wall" and "The price tag trap" (full text in `templates/pages/index.html`).
+Seed data: `seed_problems()` in `database.py` inserts two problems when table is empty — "The jargon wall" (sort_order=0) and "The price tag trap" (sort_order=1), both status=gap.
 
 ## Patterns to follow
 

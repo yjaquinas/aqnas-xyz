@@ -14,25 +14,19 @@ The site tracks work across three stages:
 - **The Forge** — solutions being built
 - **The Strike** — problems solved and shipped
 
-## Run locally
+Every problem starts in The Gap and moves through The Forge until it lands in The Strike. The board is public — anyone can see what's being worked on.
 
-Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
+## Admin
+
+The admin board at `/admin/board` is a Kanban interface where problems are created, moved between stages, and deleted. Protected by password.
+
+## For developers
+
+Requires Python 3.12+, [uv](https://docs.astral.sh/uv/), and the [Tailwind CSS v4 standalone CLI](https://tailwindcss.com/docs/installation) (`tailwindcss` on PATH).
 
 ```sh
 export ADMIN_PASSWORD="your-password-at-least-8-characters"
 sh run.sh
 ```
 
-Starts a FastAPI dev server (uvicorn --reload) at `localhost:8000`.
-
-## Admin
-
-Kanban board at `/admin/board` (HTTP Basic Auth). Drag cards between Gap / Forge / Strike columns. Create and delete cards from the board.
-
-## Tech
-
-FastAPI + Jinja2 + HTMX + SortableJS, SQLite WAL, deployed on Oracle Cloud Ubuntu 24.04.
-
-- `app/` — self-contained package (routes, templates, static, database)
-- `infra/` — Caddyfile, systemd unit, backup and hardening scripts
-- `deploy.sh` — production deploy (called by GitHub Actions on push to main)
+See [DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md) for architecture, deployment, infrastructure, and local staging setup.

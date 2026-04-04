@@ -3,7 +3,7 @@
 ## What this project is
 
 The main Aqnas website. Brand presence, public Problems Board (The Gap), and
-the forge cycle made visible. FastAPI + HTMX + Alpine.js on Oracle Cloud
+the forge cycle made visible. FastAPI + Tailwind CSS v4 + HTMX on Oracle Cloud
 Ubuntu 24.04.
 
 This project IS the Aqnas brand in operation — every decision here must reflect
@@ -50,14 +50,22 @@ File: `app/static/icons/logo-dark-bg.svg` (dark bg variant), `app/static/favicon
 
 ## CSS conventions
 
-CSS custom properties in `app/static/style.css`:
---obsidian: #0F172A (dark background)
---cinnabar: #E34234 (accent)
---alabaster: #F8FAFC (light text / light background)
---slate: #94A3B8 (muted text)
+Tailwind CSS v4 with `@theme` in `app/static/src/input.css`. Compiled output
+(`app/static/style.css`) is gitignored — built by `run.sh` (watch) and `deploy.sh` (minified).
 
-When migrating to Tailwind: configure these as named colors in tailwind.config.js
-so existing naming intent carries over. Do not rename the semantic meaning.
+Brand colors (use as Tailwind utilities like `bg-obsidian`, `text-cinnabar`):
+--color-obsidian: #0F172A (dark background)
+--color-cinnabar: #E34234 (accent)
+--color-alabaster: #F8FAFC (light text / light background)
+--color-alabaster-dim: #F1F5F9 (subtle background)
+--color-slate: #94A3B8 (muted text)
+--color-slate-mid: #64748B (medium text)
+--color-surface-dark: #1E293B (dark surface)
+--color-border: #E2E8F0 (light border)
+--color-border-dark: #334155 (dark border)
+
+Components exceeding 10 utility classes are extracted to `@layer components` in the
+same file. See `.nav`, `.hero`, `.problem-card`, `.admin-*` patterns there.
 
 ## Events to track
 
@@ -72,7 +80,7 @@ Admin action:    admin_status_changed (info, no email)
 GitHub Actions (.github/workflows/deploy.yml):
   Push to main → SSH into production → runs /opt/aqnas/deploy.sh
 
-deploy.sh: git pull → uv sync --frozen → systemctl restart → health check
+deploy.sh: git pull → uv sync --frozen → tailwindcss build (minified) → systemctl restart → health check
 
 ## Development workflow
 

@@ -27,7 +27,7 @@ Monitoring infrastructure beyond the health endpoint does not yet exist.
 
 When asked to verify system health:
 1. `GET /health` returns 200
-2. `systemctl is-active aqnas-web` returns `active`
+2. `systemctl is-active aqnas` returns `active`
 3. `systemctl is-active caddy` returns `active`
 4. SQLite DB exists and passes `PRAGMA integrity_check`
 5. Caddy access log is being written

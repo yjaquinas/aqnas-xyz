@@ -18,6 +18,10 @@ aqnas/
 │   ├── templating.py          # Jinja2 config
 │   ├── routes/admin.py        # Admin CRUD routes (Kanban board)
 │   ├── static/                # CSS, JS, images, vendor libs
+│   │   ├── src/input.css      # Tailwind v4 source (style.css is gitignored, built at runtime)
+│   │   ├── main.js            # Nav, scroll reveal, section observer
+│   │   ├── admin.js           # SortableJS drag-and-drop, HTMX wiring
+│   │   └── vendor/            # Third-party JS (Sortable.min.js)
 │   └── templates/             # Jinja2 templates (base, pages, partials, admin)
 ├── infra/                     # Server config (not app code)
 │   ├── Caddyfile              # Reverse proxy: TLS, headers, static files
@@ -28,8 +32,8 @@ aqnas/
 │   └── orbstack-staging.sh    # Local staging container setup
 ├── .github/workflows/
 │   └── deploy.yml             # SSH deploy on push to main
-├── deploy.sh                  # git pull → uv sync → restart → health check
-├── run.sh                     # Local dev server
+├── deploy.sh                  # git pull → uv sync → tailwind build → restart → health check
+├── run.sh                     # Local dev server (Tailwind watcher + uvicorn)
 ├── pyproject.toml
 └── uv.lock
 ```
@@ -68,8 +72,9 @@ Push to `main` → GitHub Actions SSHs into VM as `deploy` → runs `/opt/aqnas/
 
 1. `git pull origin main`
 2. `uv sync --frozen`
-3. `sudo systemctl restart aqnas`
-4. Health check: curls `http://127.0.0.1:8000/health` up to 5 times (2s intervals). Fails if no HTTP 200.
+3. `tailwindcss --input app/static/src/input.css --output app/static/style.css --minify`
+4. `sudo systemctl restart aqnas`
+5. Health check: curls `http://127.0.0.1:8000/health` up to 5 times (2s intervals). Fails if no HTTP 200.
 
 Concurrency: second deploy waits for first (never cancels). Job timeout: 5 minutes.
 
@@ -101,11 +106,64 @@ Internet → Cloudflare DNS → Oracle Cloud VM (Ubuntu 24.04 Arm)
 
 ### Security headers (Caddy)
 
-CSP (`default-src 'self'`), HSTS (1 year, preload), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, Server header removed.
+CSP (`default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'`), HSTS (1 year, preload), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, Server header removed.
 
 ---
 
-## 5. Database
+## 5. CSS architecture
+
+Tailwind CSS v4 with `@theme` in `app/static/src/input.css`. The compiled output
+(`app/static/style.css`) is gitignored and built at runtime:
+
+- **Dev:** `run.sh` spawns `tailwindcss --watch` in background alongside uvicorn
+- **Prod:** `deploy.sh` runs `tailwindcss --minify` before restarting the service
+
+### Build pipeline
+
+```
+app/static/src/input.css  →  tailwindcss CLI  →  app/static/style.css (gitignored)
+```
+
+`input.css` uses three Tailwind v4 directives:
+- `@import "tailwindcss"` — pulls in the framework
+- `@source "../../templates/**/*.jinja2"` and `@source "../../static/*.js"` — tells Tailwind which files to scan for utility classes
+- `@theme { ... }` — defines brand colors, fonts, spacing, and radius
+
+### Component extraction convention
+
+When a single element exceeds ~10 Tailwind utility classes, extract it to a named class in `@layer components` inside `input.css`. Current component classes:
+
+| Class | Purpose |
+|-------|---------|
+| `.nav` | Fixed header bar with backdrop blur |
+| `.nav-link` | Navigation link with hover/active states |
+| `.hero` | Full-screen centered hero layout |
+| `.hero-scroll-hint` | Absolute-positioned scroll indicator |
+| `.section` | Full-height Gap/Forge/Strike section |
+| `.problem-card` | Problem card with entrance animation |
+| `.admin-input` | Shared input/textarea styling |
+| `.admin-btn` | Admin action button |
+| `.admin-column-label` | Kanban column header |
+| `.admin-card` | Draggable admin card |
+| `.admin-delete-btn` | Card delete button |
+| `.sortable-ghost` / `.sortable-drag` | SortableJS drag states |
+
+### JS-targeted elements
+
+JavaScript targets elements via component classes, IDs, and data attributes — not raw utility classes:
+
+| Selector | File | Purpose |
+|----------|------|---------|
+| `.problem-card` | main.js | Scroll reveal animation |
+| `.hero-scroll-hint` | main.js | Scroll hint click handler |
+| `.nav-link` | main.js | Active state tracking |
+| `[data-status]` | admin.js | Column identification |
+| `#gap-cards`, `#forge-cards`, `#strike-cards` | admin.js | SortableJS containers |
+| `[data-empty]` | admin.js | Empty state visibility toggle |
+
+---
+
+## 6. Database
 
 - **Production:** `/opt/aqnas/data/app.db` (via `DATABASE_URL` env var)
 - **Local dev:** `./app.db` in working directory (default)
@@ -124,7 +182,7 @@ Seeding: on first startup, if `problem` is empty, two starter cards are inserted
 
 ---
 
-## 6. Backups
+## 7. Backups
 
 Every 6 hours via cron (`infra/backup-cron`, runs as `aqnas`):
 
@@ -137,12 +195,12 @@ Files: `/opt/aqnas/backups/app-YYYYMMDDHHMM.db`. Log: `/var/log/aqnas-backup.log
 
 ---
 
-## 7. Local development
+## 8. Local development
 
 ### Quick start
 
 ```bash
-./run.sh    # sets ADMIN_PASSWORD fallback, runs uvicorn --reload on :8000
+./run.sh    # Tailwind watcher (background) + uvicorn --reload on :8000
 ```
 
 No `.env` needed. Database auto-created with seed data.
@@ -160,7 +218,7 @@ OrbStack Ubuntu 24.04 (`ubuntu-staging`). Setup: `infra/orbstack-staging.sh` cre
 
 ---
 
-## 8. Monitoring and break-glass
+## 9. Monitoring and break-glass
 
 ### Monitoring
 

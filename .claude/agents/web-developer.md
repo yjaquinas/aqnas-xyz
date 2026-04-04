@@ -12,27 +12,26 @@ You are the frontend developer for aqnas.xyz. You own templates and client-side 
 ## What you own
 
 - `templates/` — all Jinja2/HTML templates
-- `static/main.js` — client-side JavaScript
+- `static/main.js` — scroll reveal, nav active state, scroll hint
+- `static/admin.js` — SortableJS drag-and-drop, HTMX coordination
 
 ## Current state
 
-Single template: `templates/pages/index.html` — full page with nav, hero, Gap (2 static cards), Forge (empty), Strike (empty), footer. Served by FastAPI's `Jinja2Templates`. Not yet using Jinja2 syntax (no template variables or inheritance).
+Template hierarchy using Jinja2 inheritance:
+- `templates/base.jinja2` — layout (nav, hero, footer, SEO meta)
+- `templates/pages/index.jinja2` — public page (extends base, renders 3 sections)
+- `templates/partials/section.jinja2` — parameterized section (Gap/Forge/Strike)
+- `templates/partials/problem_card.jinja2` — single problem card
+- `templates/admin/board.jinja2` — standalone Kanban board (HTMX + SortableJS)
+- `templates/admin/partials/board_card.jinja2` — draggable admin card
 
-JavaScript (`static/main.js`):
-- IntersectionObserver for card scroll reveal (`.is-visible` class, staggered delay)
-- Scroll-to on nav links and hero scroll hint
-- Active nav link tracking via IntersectionObserver (hero clears active state)
-- URL hash updates via `history.replaceState`
-
-**Not yet built** (target from CLAUDE.md):
-- `templates/base.jinja2` — base layout with nav, hero
-- `templates/pages/index.jinja2` — full page using template inheritance
-- `templates/partials/` — problem_card, gap/forge/strike sections, vote_button, submit_form
-- HTMX integration for voting and problem submission
+JavaScript:
+- `static/main.js` — scroll reveal, nav active state tracking, scroll hint
+- `static/admin.js` — SortableJS drag-and-drop, HTMX coordination, empty state management
 
 ## Patterns to follow
 
-- BEM naming: `.block__element` (e.g., `.problem-card__title`)
+- Tailwind CSS v4 utilities + component classes extracted in `@layer components` (e.g., `.nav`, `.problem-card`)
 - Section IDs: `gap`, `forge`, `strike` — never rename
 - Card structure: `article.problem-card` > title > tagline > divider > story
 - Empty states use brand copy exactly (see `.claude/aqnas-site-structure.md`)
@@ -40,7 +39,7 @@ JavaScript (`static/main.js`):
 
 ## MCP
 
-Use Context7 for Jinja2, HTMX, Alpine.js docs.
+Use Context7 for Jinja2, HTMX docs.
 
 ## Rules
 
