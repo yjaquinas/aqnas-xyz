@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+@source "../../templates/**/*.jinja2";
+@source "../../static/*.js";
+
+@theme {
+  /* Kill default palette */
+  --color-*: initial;
+
+  /* Brand colors (9) */
+  --color-obsidian:      #0F172A;
+  --color-cinnabar:      #E34234;
+  --color-alabaster:     #F8FAFC;
+  --color-alabaster-dim: #F1F5F9;
+  --color-slate:         #94A3B8;
+  --color-slate-mid:     #64748B;
+  --color-surface-dark:  #1E293B;
+  --color-border:        #E2E8F0;
+  --color-border-dark:   #334155;
+
+  /* Structural colors (3) */
+  --color-white:       #ffffff;
+  --color-black:       #000000;
+  --color-transparent: transparent;
+
+  /* Font families */
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body:    'Inter', sans-serif;
+
+  /* Spacing scale */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 6rem;
+
+  /* Border radius */
+  --radius-sm:   2px;
+  --radius-base: 4px;
+  --radius-lg:   8px;
+}
+
+/* ====================================================================
+   Components — extracted when a single element exceeds 10 utility classes
+   ==================================================================== */
+@layer components {
+  /* --- Nav (fixed bar with backdrop blur) --- */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem var(--spacing-sm);
+    background-color: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  @media (min-width: 640px) {
+    .nav { padding: 0.75rem var(--spacing-md); }
+  }
+
+  /* --- Nav Link (typography + hover/active states) --- */
+  .nav-link {
+    font-family: var(--font-heading);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-slate);
+    padding: 0.25rem 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+  }
+  .nav-link:hover { color: var(--color-alabaster); }
+  .nav-link.is-active {
+    color: var(--color-alabaster);
+    border-bottom-color: var(--color-cinnabar);
+  }
+  @media (min-width: 640px) {
+    .nav-link { font-size: 0.75rem; letter-spacing: 0.15em; }
+  }
+
+  /* --- Hero (full-screen centered layout) --- */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: var(--color-obsidian);
+    color: var(--color-alabaster);
+    text-align: center;
+    padding: var(--spacing-md);
+    position: relative;
+  }
+
+  /* --- Hero Scroll Hint (absolute positioned + fade) --- */
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: var(--spacing-md);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0.4;
+    transition: opacity 0.3s;
+    text-decoration: none;
+  }
+  .hero-scroll-hint:hover { opacity: 0.7; }
+
+  /* --- Section (Gap / Forge / Strike layout) --- */
+  .section {
+    position: relative;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem var(--spacing-md) 5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    scroll-margin-top: 3.5rem;
+  }
+  @media (min-width: 640px) {
+    .section { padding: var(--spacing-xl) var(--spacing-md); }
+  }
+
+  /* --- Problem Card (visual + entrance animation) --- */
+  .problem-card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-base);
+    padding: var(--spacing-md);
+    background: var(--color-white);
+    max-width: 700px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.2s;
+  }
+  .problem-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .problem-card:hover {
+    border-color: var(--color-slate);
+  }
+  @media (min-width: 640px) {
+    .problem-card { padding: var(--spacing-lg) var(--spacing-md); }
+  }
+
+  /* --- Admin: Shared Input/Textarea --- */
+  .admin-input {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-base);
+    background: var(--color-alabaster);
+    color: var(--color-obsidian);
+    outline: none;
+  }
+  .admin-input:focus {
+    border-color: var(--color-slate-mid);
+    box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.15);
+  }
+
+  /* --- Admin: Button (obsidian bg — cinnabar violation fixed) --- */
+  .admin-btn {
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 700;
+    padding: 0.5rem 1.25rem;
+    background: var(--color-obsidian);
+    color: var(--color-alabaster);
+    border: none;
+    border-radius: var(--radius-base);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .admin-btn:hover { opacity: 0.9; }
+  .admin-btn:focus-visible {
+    outline: 2px solid var(--color-obsidian);
+    outline-offset: 2px;
+  }
+
+  /* --- Admin: Column Label (cinnabar section label — approved pattern) --- */
+  .admin-column-label {
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-cinnabar);
+    margin: 0 0 0.75rem;
+    padding: 0.5rem 0;
+    border-top: 2px solid var(--color-cinnabar);
+  }
+
+  /* --- Admin: Card (draggable with shadow states) --- */
+  .admin-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-base);
+    padding: 0.75rem;
+    cursor: grab;
+    position: relative;
+    transition: box-shadow 0.15s ease;
+  }
+  .admin-card:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+  .admin-card:active { cursor: grabbing; }
+
+  /* --- Admin: Delete Button (hover fixed — no cinnabar) --- */
+  .admin-delete-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: none;
+    border: none;
+    font-size: 1.125rem;
+    color: var(--color-slate);
+    cursor: pointer;
+    padding: 0.125rem 0.375rem;
+    line-height: 1;
+    border-radius: var(--radius-sm);
+  }
+  .admin-delete-btn:hover { color: var(--color-white); }
+  .admin-delete-btn:focus-visible {
+    outline: 2px solid var(--color-slate);
+    outline-offset: 2px;
+  }
+
+  /* --- SortableJS drag states --- */
+  .sortable-ghost { opacity: 0.4; }
+  .sortable-drag { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15); }
+}
+
+/* Keyframes (outside @layer — not purgeable) */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(6px); }
+  60% { transform: translateY(3px); }
+}

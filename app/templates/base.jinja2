@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -68,34 +68,35 @@
     </script>
     {% block head_extra %}{% endblock %}
   </head>
-  <body>
+  <body class="font-body text-base leading-[1.6] text-obsidian bg-alabaster antialiased">
     <!-- ====== NAV ====== -->
     <nav class="nav" id="nav">
-      <a href="#" class="nav__brand" aria-label="Back to top">
+      <a href="#" class="flex items-center no-underline shrink-0" aria-label="Back to top">
         <img src="/static/icons/logo-dark-bg.svg" width="24" height="29" alt="" aria-hidden="true" />
       </a>
-      <div class="nav__links">
-        <a href="#gap" class="nav__link" data-section="gap">The Gap</a>
-        <a href="#forge" class="nav__link" data-section="forge">The Forge</a>
-        <a href="#strike" class="nav__link" data-section="strike">The Strike</a>
+      <div class="flex gap-xs sm:gap-md">
+        <a href="#gap" class="nav-link" data-section="gap">The Gap</a>
+        <a href="#forge" class="nav-link" data-section="forge">The Forge</a>
+        <a href="#strike" class="nav-link" data-section="strike">The Strike</a>
       </div>
     </nav>
 
     <!-- ====== HERO ====== -->
     <header class="hero">
-      <img class="hero__logo" src="/static/icons/logo-dark-bg.svg" alt="" aria-hidden="true" />
+      <img class="w-20 h-auto mb-md lg:w-[100px]" src="/static/icons/logo-dark-bg.svg" alt="" aria-hidden="true" />
 
-      <h1 class="hero__wordmark">AQNAS</h1>
-      <p class="hero__tagline">
+      <h1 class="font-heading text-[clamp(2rem,5vw,3.5rem)] font-bold tracking-[0.2em] uppercase mb-sm">AQNAS</h1>
+      <p class="font-body text-[clamp(1rem,2.5vw,1.25rem)] text-slate font-normal max-w-[600px]">
         Notice the gap.<br>
         Forge solutions.<br>
         Strike.
       </p>
-      <hr class="hero__accent" />
+      <hr class="w-12 h-[3px] bg-cinnabar border-none mt-md" />
 
-      <a href="#gap" class="hero__scroll-hint" aria-label="Scroll down">
-        <span>Scroll</span>
+      <a href="#gap" class="hero-scroll-hint" aria-label="Scroll down">
+        <span class="text-xs tracking-[0.15em] uppercase text-slate">Scroll</span>
         <svg
+          class="w-5 h-5 stroke-slate animate-[bounce_2s_infinite]"
           viewBox="0 0 24 24"
           fill="none"
           stroke-width="2"
@@ -111,11 +112,11 @@
     {% block content %}{% endblock %}
 
     <!-- ====== FOOTER ====== -->
-    <footer class="footer">
-      <p class="footer__vision">Notice the gap. Forge solutions. Strike.</p>
-      <hr class="footer__divider" />
-      <p class="footer__copy">aqnas@aqnas.xyz</p>
-      <p class="footer__copy">&copy; 2026 AQNAS</p>
+    <footer class="bg-obsidian text-alabaster py-lg px-md text-center">
+      <p class="font-body text-[0.9375rem] text-slate italic max-w-[480px] mx-auto mb-md leading-[1.6]">Notice the gap. Forge solutions. Strike.</p>
+      <hr class="w-8 h-0.5 bg-cinnabar border-none mx-auto mb-md" />
+      <p class="text-[0.8125rem] text-slate opacity-60">aqnas@aqnas.xyz</p>
+      <p class="text-[0.8125rem] text-slate opacity-60">&copy; 2026 AQNAS</p>
     </footer>
 
     <script src="/static/main.js"></script>

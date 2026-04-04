@@ -30,7 +30,7 @@
   }
 
   /* Hero scroll hint */
-  const scrollHint = document.querySelector('.hero__scroll-hint');
+  const scrollHint = document.querySelector('.hero-scroll-hint');
   if (scrollHint) {
     scrollHint.addEventListener('click', (e) => {
       e.preventDefault();
@@ -42,7 +42,7 @@
   }
 
   /* Nav link clicks — scroll-margin-top handles offset via CSS */
-  nav.querySelectorAll('.nav__link[href^="#"]').forEach((link) => {
+  nav.querySelectorAll('.nav-link[href^="#"]').forEach((link) => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
       const href = link.getAttribute('href');
@@ -56,7 +56,7 @@
 
   /* Active nav link based on visible section */
   const sections = document.querySelectorAll('.section[id]');
-  const navLinks = document.querySelectorAll('.nav__link[data-section]');
+  const navLinks = document.querySelectorAll('.nav-link[data-section]');
   const hero = document.querySelector('.hero');
 
   const sectionObserver = new IntersectionObserver(

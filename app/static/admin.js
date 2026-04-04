@@ -5,7 +5,9 @@
   "use strict";
 
   // Initialize SortableJS on each column's card container
-  document.querySelectorAll(".admin-column__cards").forEach(function (el) {
+  ["gap-cards", "forge-cards", "strike-cards"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
     new Sortable(el, {
       group: "board",
       animation: 150,
@@ -14,7 +16,7 @@
       onEnd: function (evt) {
         var cardEl = evt.item;
         var id = cardEl.getAttribute("data-id");
-        var column = evt.to.closest(".admin-column");
+        var column = evt.to.closest("[data-status]");
         var newStatus = column.getAttribute("data-status");
         var sortOrder = Array.from(evt.to.children).indexOf(cardEl);
 
@@ -38,9 +40,9 @@
   });
 
   function updateEmptyStates() {
-    document.querySelectorAll(".admin-column").forEach(function (col) {
-      var cards = col.querySelector(".admin-column__cards");
-      var empty = col.querySelector(".admin-column__empty");
+    document.querySelectorAll("[data-status]").forEach(function (col) {
+      var cards = col.querySelector("[id$='-cards']");
+      var empty = col.querySelector("[data-empty]");
       if (cards && cards.children.length > 0) {
         if (empty) empty.style.display = "none";
       } else {

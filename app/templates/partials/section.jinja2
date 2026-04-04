@@ -1,15 +1,15 @@
 <section id="{{ section_id }}" class="section">
-  <div class="section__header">
-    <p class="section__label">{{ section_label }}</p>
-    <h2 class="section__title">{{ section_title }}</h2>
+  <div class="text-center mb-lg">
+    <p class="text-xs tracking-[0.2em] uppercase text-cinnabar font-heading font-bold mb-xs">{{ section_label }}</p>
+    <h2 class="text-[clamp(1.5rem,3vw,2rem)] text-obsidian font-heading font-bold uppercase tracking-[0.08em] leading-[1.2]">{{ section_title }}</h2>
   </div>
-  <div class="section__grid">
+  <div class="grid grid-cols-1 gap-md flex-1 content-center w-full">
     {% if problems %}
       {% for problem in problems %}
         {% include "partials/problem_card.jinja2" %}
       {% endfor %}
     {% else %}
-      <p class="section__empty">{{ section_empty }}</p>
+      <p class="text-center text-slate-mid italic text-[0.9375rem] py-lg">{{ section_empty }}</p>
     {% endif %}
   </div>
 </section>

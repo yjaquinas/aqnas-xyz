@@ -15,26 +15,37 @@ echo "=== Deploying aqnas.xyz ==="
 # --------------------------------------------------------------------------
 # 1. Pull latest code
 # --------------------------------------------------------------------------
-echo "[1/3] Pulling latest from main..."
+echo "[1/5] Pulling latest from main..."
 cd "$APP_DIR"
 git pull origin main
 
 # --------------------------------------------------------------------------
 # 2. Install/update dependencies
 # --------------------------------------------------------------------------
-echo "[2/3] Syncing dependencies..."
+echo "[2/5] Syncing dependencies..."
 uv sync --frozen
 
 # --------------------------------------------------------------------------
-# 3. Restart the application service
+# 3. Build Tailwind CSS
 # --------------------------------------------------------------------------
-echo "[3/3] Restarting aqnas service..."
+echo "[3/5] Building Tailwind CSS..."
+tailwindcss --input app/static/src/input.css --output app/static/style.css --minify
+
+if [[ ! -f app/static/style.css ]]; then
+  echo "FATAL: Tailwind build produced no output"
+  exit 1
+fi
+
+# --------------------------------------------------------------------------
+# 4. Restart the application service
+# --------------------------------------------------------------------------
+echo "[4/5] Restarting aqnas service..."
 sudo systemctl restart aqnas
 
 # --------------------------------------------------------------------------
-# 4. Post-deploy health check
+# 5. Post-deploy health check
 # --------------------------------------------------------------------------
-echo "Running health check..."
+echo "[5/5] Running health check..."
 
 attempt=0
 while [[ $attempt -lt $HEALTH_RETRIES ]]; do

@@ -12,65 +12,61 @@
 
   <!-- Reuse CSS vars from main stylesheet, plus admin-specific styles -->
   <link rel="stylesheet" href="/static/style.css" />
-  <link rel="stylesheet" href="/static/admin.css" />
 </head>
-<body class="admin-body">
-  <header class="admin-header">
-    <h1 class="admin-header__title">AQNAS Board</h1>
-    <a href="/" class="admin-header__link" target="_blank">View site &rarr;</a>
+<body class="bg-alabaster text-obsidian font-body min-h-screen">
+  <header class="flex items-center justify-between p-4 md:py-4 md:px-8 border-b border-border bg-white">
+    <h1 class="font-heading text-xl font-bold tracking-[0.05em]">AQNAS Board</h1>
+    <a href="/" class="text-cinnabar no-underline text-sm font-medium hover:underline" target="_blank">View site &rarr;</a>
   </header>
 
   <!-- Create form -->
-  <form class="admin-create"
+  <form class="flex gap-3 p-4 md:py-4 md:px-8 bg-white border-b border-border flex-wrap items-start"
         hx-post="/admin/problems"
         hx-target="#gap-cards"
         hx-swap="beforeend"
         hx-on::after-request="if(event.detail.successful) this.reset()">
-    <input type="text" name="title" placeholder="Problem title" required maxlength="120" class="admin-create__input" />
-    <input type="text" name="tagline" placeholder="Tagline" required maxlength="200" class="admin-create__input" />
-    <textarea name="story" placeholder="The story..." required rows="2" class="admin-create__textarea"></textarea>
-    <button type="submit" class="admin-create__btn">Add to Gap</button>
+    <input type="text" name="title" placeholder="Problem title" required maxlength="120" class="admin-input flex-1 min-w-[150px]" />
+    <input type="text" name="tagline" placeholder="Tagline" required maxlength="200" class="admin-input flex-1 min-w-[150px]" />
+    <textarea name="story" placeholder="The story..." required rows="2" class="admin-input flex-[2] min-w-[200px] resize-y"></textarea>
+    <button type="submit" class="admin-btn">Add to Gap</button>
   </form>
 
   <!-- Kanban board -->
-  <div class="admin-board">
+  <div class="grid grid-cols-1 gap-6 p-4 md:grid-cols-3 md:py-6 md:px-8 min-h-[calc(100vh-160px)]">
     <!-- Gap column -->
-    <div class="admin-column" data-status="gap">
-      <p class="admin-column__label">The Gap</p>
-      <div class="admin-column__cards" id="gap-cards">
+    <div class="bg-alabaster-dim rounded-lg p-4 flex flex-col" data-status="gap">
+      <p class="admin-column-label">The Gap</p>
+      <div class="flex-1 flex flex-col gap-2 min-h-[60px]" id="gap-cards">
         {% for problem in gap_problems %}
           {% include "admin/partials/board_card.jinja2" %}
         {% endfor %}
       </div>
-      {% if not gap_problems %}
-        <p class="admin-column__empty">No problems spotted yet.</p>
-      {% endif %}
+      <p class="text-slate text-[0.8125rem] italic py-4" data-empty
+         {% if gap_problems %}style="display: none"{% endif %}>No problems spotted yet.</p>
     </div>
 
     <!-- Forge column -->
-    <div class="admin-column" data-status="forge">
-      <p class="admin-column__label">The Forge</p>
-      <div class="admin-column__cards" id="forge-cards">
+    <div class="bg-alabaster-dim rounded-lg p-4 flex flex-col" data-status="forge">
+      <p class="admin-column-label">The Forge</p>
+      <div class="flex-1 flex flex-col gap-2 min-h-[60px]" id="forge-cards">
         {% for problem in forge_problems %}
           {% include "admin/partials/board_card.jinja2" %}
         {% endfor %}
       </div>
-      {% if not forge_problems %}
-        <p class="admin-column__empty">Nothing on the anvil.</p>
-      {% endif %}
+      <p class="text-slate text-[0.8125rem] italic py-4" data-empty
+         {% if forge_problems %}style="display: none"{% endif %}>Nothing on the anvil.</p>
     </div>
 
     <!-- Strike column -->
-    <div class="admin-column" data-status="strike">
-      <p class="admin-column__label">The Strike</p>
-      <div class="admin-column__cards" id="strike-cards">
+    <div class="bg-alabaster-dim rounded-lg p-4 flex flex-col" data-status="strike">
+      <p class="admin-column-label">The Strike</p>
+      <div class="flex-1 flex flex-col gap-2 min-h-[60px]" id="strike-cards">
         {% for problem in strike_problems %}
           {% include "admin/partials/board_card.jinja2" %}
         {% endfor %}
       </div>
-      {% if not strike_problems %}
-        <p class="admin-column__empty">Nothing shipped yet.</p>
-      {% endif %}
+      <p class="text-slate text-[0.8125rem] italic py-4" data-empty
+         {% if strike_problems %}style="display: none"{% endif %}>Nothing shipped yet.</p>
     </div>
   </div>
 
