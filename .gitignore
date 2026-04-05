@@ -13,11 +13,15 @@ __pycache__/
 *.pyc
 *.pyo
 .venv/
+.ruff_cache/
 
 # IDE
 .idea/
 .vscode/
 *.swp
+
+# MCP session artifacts
+.playwright-mcp/
 
 # Tailwind compiled output (built by deploy.sh and run.sh)
 app/static/style.css
