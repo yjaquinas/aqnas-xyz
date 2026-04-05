@@ -4,18 +4,18 @@ version = "0.1.0"
 description = "aqnas.xyz — Notice the gap. Forge solutions. Strike."
 requires-python = ">=3.12"
 dependencies = [
-    "fastapi>=0.115",
-    "uvicorn[standard]>=0.34",
-    "sqlmodel>=0.0.22",
-    "jinja2>=3.1",
-    "python-multipart>=0.0.18",
-    "slowapi>=0.1.9",
-    "httpx>=0.28",
+    "fastapi==0.135.3",
+    "uvicorn[standard]==0.43.0",
+    "sqlmodel==0.0.38",
+    "jinja2==3.1.6",
+    "python-multipart==0.0.22",
+    "slowapi==0.1.9",
+    "httpx==0.28.1",
 ]
 
 [tool.hatch.build.targets.wheel]
 packages = ["app"]
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling==1.29.0"]
 build-backend = "hatchling.build"
