@@ -1,11 +1,8 @@
     <script>
       document.addEventListener('alpine:init', () => {
         Alpine.data('nav', () => ({
-          show: true,
-          lastY: 0,
           activeSection: '',
           init() {
-            this.lastY = window.scrollY;
             const hero = document.querySelector('.hero');
             const sections = document.querySelectorAll('.section[id]');
             const obs = new IntersectionObserver((entries) => {
@@ -27,10 +24,6 @@
           scrollTo(href) {
             document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
             history.pushState(null, '', href);
-          },
-          onScroll() {
-            this.show = window.scrollY <= 50 || window.scrollY < this.lastY;
-            this.lastY = window.scrollY;
           }
         }));
 
