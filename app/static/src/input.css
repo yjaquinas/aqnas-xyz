@@ -3,6 +3,8 @@
 @source "../../templates/**/*.jinja2";
 @source "../../static/*.js";
 
+[x-cloak] { display: none !important; }
+
 @theme {
   /* Kill default palette */
   --color-*: initial;
@@ -58,6 +60,7 @@
     background-color: rgba(15, 23, 42, 0.9);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
+    transition: transform 0.2s ease-out;
   }
   @media (min-width: 640px) {
     .nav { padding: 0.75rem var(--spacing-md); }

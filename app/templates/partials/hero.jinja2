@@ -1,0 +1,27 @@
+    <!-- ====== HERO ====== -->
+    <header class="hero">
+      <img class="w-20 h-auto mb-md lg:w-[100px]" src="/static/icons/logo-dark-bg.svg" alt="" aria-hidden="true" />
+
+      <h1 class="font-heading text-[clamp(2rem,5vw,3.5rem)] font-bold tracking-[0.2em] uppercase mb-sm">AQNAS</h1>
+      <p class="font-body text-[clamp(1rem,2.5vw,1.25rem)] text-slate font-normal max-w-[600px]">
+        Notice the gap.<br>
+        Forge solutions.<br>
+        Strike.
+      </p>
+      <hr class="w-12 h-[3px] bg-cinnabar border-none mt-md" />
+
+      <a href="#gap" class="hero-scroll-hint" aria-label="Scroll down"
+         @click.prevent="document.getElementById('gap')?.scrollIntoView({ behavior: 'smooth' })">
+        <span class="text-xs tracking-[0.15em] uppercase text-slate">Scroll</span>
+        <svg
+          class="w-5 h-5 stroke-slate animate-[bounce_2s_infinite]"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
+    </header>

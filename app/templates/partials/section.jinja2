@@ -6,6 +6,7 @@
   <div class="grid grid-cols-1 gap-md flex-1 content-center w-full">
     {% if problems %}
       {% for problem in problems %}
+        {% set card_index = loop.index0 %}
         {% include "partials/problem_card.jinja2" %}
       {% endfor %}
     {% else %}

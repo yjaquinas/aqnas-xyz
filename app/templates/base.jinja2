@@ -1,112 +1,12 @@
 <!doctype html>
 <html lang="en" class="scroll-smooth">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>AQNAS — Notice the gap. Forge solutions. Strike.</title>
-    <meta
-      name="description"
-      content="Aqnas notices the gaps others tolerate and forges precision-built solutions. No meetings. No hand-holding. Problems in, solutions out."
-    />
-
-    <!-- Canonical -->
-    <link rel="canonical" href="https://aqnas.xyz/" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://aqnas.xyz/" />
-    <meta
-      property="og:title"
-      content="AQNAS — Notice the gap. Forge solutions. Strike."
-    />
-    <meta
-      property="og:description"
-      content="Aqnas notices the gaps others tolerate and forges precision-built solutions. No meetings. No hand-holding. Problems in, solutions out."
-    />
-    <meta property="og:image" content="https://aqnas.xyz/og-image.png" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="AQNAS — Notice the gap. Forge solutions. Strike."
-    />
-    <meta
-      name="twitter:description"
-      content="Aqnas notices the gaps others tolerate and forges precision-built solutions."
-    />
-    <meta name="twitter:image" content="https://aqnas.xyz/og-image.png" />
-
-    <meta name="naver-site-verification" content="ddc5c9b669f641f10dfd0c7676f9f9ad15e7eed5" />
-
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@700&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Styles -->
-    <link rel="stylesheet" href="/static/style.css" />
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "AQNAS",
-        "url": "https://aqnas.xyz",
-        "description": "Aqnas notices the gaps others tolerate and forges precision-built solutions.",
-        "slogan": "Notice the gap. Forge solutions. Strike."
-      }
-    </script>
+    {% include "partials/head_meta.jinja2" %}
     {% block head_extra %}{% endblock %}
   </head>
   <body class="font-body text-base leading-[1.6] text-obsidian bg-alabaster antialiased">
-    <!-- ====== NAV ====== -->
-    <nav class="nav" id="nav">
-      <a href="#" class="flex items-center no-underline shrink-0" aria-label="Back to top">
-        <img src="/static/icons/logo-dark-bg.svg" width="24" height="29" alt="" aria-hidden="true" />
-      </a>
-      <div class="flex gap-xs sm:gap-md">
-        <a href="#gap" class="nav-link" data-section="gap">The Gap</a>
-        <a href="#forge" class="nav-link" data-section="forge">The Forge</a>
-        <a href="#strike" class="nav-link" data-section="strike">The Strike</a>
-      </div>
-    </nav>
-
-    <!-- ====== HERO ====== -->
-    <header class="hero">
-      <img class="w-20 h-auto mb-md lg:w-[100px]" src="/static/icons/logo-dark-bg.svg" alt="" aria-hidden="true" />
-
-      <h1 class="font-heading text-[clamp(2rem,5vw,3.5rem)] font-bold tracking-[0.2em] uppercase mb-sm">AQNAS</h1>
-      <p class="font-body text-[clamp(1rem,2.5vw,1.25rem)] text-slate font-normal max-w-[600px]">
-        Notice the gap.<br>
-        Forge solutions.<br>
-        Strike.
-      </p>
-      <hr class="w-12 h-[3px] bg-cinnabar border-none mt-md" />
-
-      <a href="#gap" class="hero-scroll-hint" aria-label="Scroll down">
-        <span class="text-xs tracking-[0.15em] uppercase text-slate">Scroll</span>
-        <svg
-          class="w-5 h-5 stroke-slate animate-[bounce_2s_infinite]"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-      </a>
-    </header>
+    {% include "partials/nav.jinja2" %}
+    {% include "partials/hero.jinja2" %}
 
     <!-- ====== CONTENT ====== -->
     {% block content %}{% endblock %}
@@ -119,7 +19,8 @@
       <p class="text-[0.8125rem] text-slate opacity-60">&copy; 2026 AQNAS</p>
     </footer>
 
-    <script src="/static/main.js"></script>
+    {% include "partials/alpine_init.jinja2" %}
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.15.11/dist/cdn.min.js"></script>
     {% block scripts_extra %}{% endblock %}
   </body>
 </html>

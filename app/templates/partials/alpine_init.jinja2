@@ -1,0 +1,49 @@
+    <script>
+      document.addEventListener('alpine:init', () => {
+        Alpine.data('nav', () => ({
+          show: true,
+          lastY: 0,
+          activeSection: '',
+          init() {
+            this.lastY = window.scrollY;
+            const hero = document.querySelector('.hero');
+            const sections = document.querySelectorAll('.section[id]');
+            const obs = new IntersectionObserver((entries) => {
+              entries.forEach(e => {
+                if (e.isIntersecting) {
+                  if (e.target === hero) {
+                    this.activeSection = '';
+                    history.replaceState(null, '', window.location.pathname);
+                  } else {
+                    this.activeSection = e.target.id;
+                    history.replaceState(null, '', '#' + e.target.id);
+                  }
+                }
+              });
+            }, { rootMargin: '-20% 0px -60% 0px' });
+            if (hero) obs.observe(hero);
+            sections.forEach(s => obs.observe(s));
+          },
+          scrollTo(href) {
+            document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+            history.pushState(null, '', href);
+          },
+          onScroll() {
+            this.show = window.scrollY <= 50 || window.scrollY < this.lastY;
+            this.lastY = window.scrollY;
+          }
+        }));
+
+        Alpine.data('reveal', () => ({
+          visible: false,
+          init() {
+            new IntersectionObserver((entries, obs) => {
+              if (entries[0].isIntersecting) {
+                this.visible = true;
+                obs.unobserve(this.$el);
+              }
+            }, { threshold: 0.15 }).observe(this.$el);
+          }
+        }));
+      });
+    </script>

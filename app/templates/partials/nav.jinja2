@@ -1,0 +1,20 @@
+    <!-- ====== NAV ====== -->
+    <nav class="nav" id="nav"
+         x-data="nav"
+         x-on:scroll.window.throttle.100ms="onScroll()"
+         :class="{ '-translate-y-full': !show }">
+      <a href="#" class="flex items-center no-underline shrink-0" aria-label="Back to top">
+        <img src="/static/icons/logo-dark-bg.svg" width="24" height="29" alt="" aria-hidden="true" />
+      </a>
+      <div class="flex gap-xs sm:gap-md">
+        <a href="#gap" class="nav-link"
+           :class="{ 'is-active': activeSection === 'gap' }"
+           @click.prevent="scrollTo('#gap')">The Gap</a>
+        <a href="#forge" class="nav-link"
+           :class="{ 'is-active': activeSection === 'forge' }"
+           @click.prevent="scrollTo('#forge')">The Forge</a>
+        <a href="#strike" class="nav-link"
+           :class="{ 'is-active': activeSection === 'strike' }"
+           @click.prevent="scrollTo('#strike')">The Strike</a>
+      </div>
+    </nav>

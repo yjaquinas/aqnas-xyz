@@ -24,4 +24,5 @@ jobs:
           command_timeout: 3m
           script: |
             export PATH="$HOME/.local/bin:$PATH"
+            cd /opt/aqnas/app && git pull origin main
             /opt/aqnas/app/deploy.sh

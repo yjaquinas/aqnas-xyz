@@ -29,6 +29,23 @@ uv sync --frozen
 # 3. Build Tailwind CSS
 # --------------------------------------------------------------------------
 echo "[3/5] Building Tailwind CSS..."
+
+# Auto-install standalone CLI if missing
+if ! command -v tailwindcss &> /dev/null; then
+  echo "  tailwindcss not found — installing standalone CLI..."
+  ARCH=$(uname -m)
+  case "$ARCH" in
+    aarch64|arm64) TW_ARCH="linux-arm64" ;;
+    x86_64)        TW_ARCH="linux-x64" ;;
+    *)             echo "FATAL: Unsupported architecture $ARCH"; exit 1 ;;
+  esac
+  TW_VERSION="v4.2.2"
+  mkdir -p "$HOME/.local/bin"
+  curl -fsSL "https://github.com/tailwindlabs/tailwindcss/releases/download/${TW_VERSION}/tailwindcss-${TW_ARCH}" -o "$HOME/.local/bin/tailwindcss"
+  chmod +x "$HOME/.local/bin/tailwindcss"
+  echo "  Installed tailwindcss $(tailwindcss --version 2>&1 | head -1)"
+fi
+
 tailwindcss --input app/static/src/input.css --output app/static/style.css --minify
 
 if [[ ! -f app/static/style.css ]]; then

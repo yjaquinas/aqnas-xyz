@@ -1,4 +1,7 @@
-<article class="problem-card">
+<article class="problem-card"
+         x-data="reveal"
+         :class="{ 'is-visible': visible }"
+         style="transition-delay: {{ card_index * 100 }}ms">
   <h3 class="font-heading text-[clamp(1.25rem,2.5vw,1.5rem)] font-bold text-obsidian mb-2 normal-case tracking-normal leading-[1.4]">{{ problem.title }}</h3>
   <p class="text-[1.0625rem] text-obsidian leading-normal font-medium">{{ problem.tagline }}</p>
   <hr class="w-8 h-0.5 bg-cinnabar border-none my-sm" />
