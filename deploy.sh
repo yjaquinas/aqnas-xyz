@@ -15,20 +15,20 @@ echo "=== Deploying aqnas.xyz ==="
 # --------------------------------------------------------------------------
 # 1. Pull latest code
 # --------------------------------------------------------------------------
-echo "[1/5] Pulling latest from main..."
+echo "[1/6] Pulling latest from main..."
 cd "$APP_DIR"
 git pull origin main
 
 # --------------------------------------------------------------------------
 # 2. Install/update dependencies
 # --------------------------------------------------------------------------
-echo "[2/5] Syncing dependencies..."
+echo "[2/6] Syncing dependencies..."
 uv sync --frozen
 
 # --------------------------------------------------------------------------
 # 3. Build Tailwind CSS
 # --------------------------------------------------------------------------
-echo "[3/5] Building Tailwind CSS..."
+echo "[3/6] Building Tailwind CSS..."
 
 # Auto-install standalone CLI if missing
 if ! command -v tailwindcss &> /dev/null; then
@@ -54,15 +54,28 @@ if [[ ! -f app/static/style.css ]]; then
 fi
 
 # --------------------------------------------------------------------------
-# 4. Restart the application service
+# 4. Update Caddy config (if changed)
 # --------------------------------------------------------------------------
-echo "[4/5] Restarting aqnas service..."
+echo "[4/6] Checking Caddy config..."
+if ! diff -q infra/aqnas.caddy /etc/caddy/conf.d/aqnas.caddy &>/dev/null; then
+    echo "  aqnas.caddy changed — copying and reloading Caddy..."
+    sudo cp infra/aqnas.caddy /etc/caddy/conf.d/aqnas.caddy
+    sudo systemctl reload caddy
+    echo "  Caddy reloaded."
+else
+    echo "  Caddy config unchanged — skipping."
+fi
+
+# --------------------------------------------------------------------------
+# 5. Restart the application service
+# --------------------------------------------------------------------------
+echo "[5/6] Restarting aqnas service..."
 sudo systemctl restart aqnas
 
 # --------------------------------------------------------------------------
-# 5. Post-deploy health check
+# 6. Post-deploy health check
 # --------------------------------------------------------------------------
-echo "[5/5] Running health check..."
+echo "[6/6] Running health check..."
 
 attempt=0
 while [[ $attempt -lt $HEALTH_RETRIES ]]; do

@@ -35,7 +35,9 @@ Internet → Cloudflare DNS → Oracle Cloud Ubuntu 24.04
 ├── .env          → environment variables (never in git)
 └── infra/        → backup.sh (symlinked or copied)
 
-/etc/caddy/Caddyfile          → reverse proxy config
+/etc/caddy/Caddyfile          → imports /etc/caddy/conf.d/*.caddy
+/etc/caddy/conf.d/aqnas.caddy → aqnas reverse proxy + security headers
+/etc/caddy/conf.d/kumdo-exam.caddy → kumdo-exam reverse proxy
 /etc/systemd/system/aqnas.service
 /etc/cron.d/aqnas-backup      → SQLite backup every 6 hours
 /var/log/caddy/aqnas-access.log
@@ -84,8 +86,9 @@ Steps:
 1. `git pull origin main`
 2. `uv sync --frozen`
 3. `tailwindcss --input app/static/src/input.css --output app/static/style.css --minify`
-4. `sudo systemctl restart aqnas`
-5. Health check loop (5 retries, 2s interval, checks `GET /health` for HTTP 200)
+4. Copy `infra/aqnas.caddy` to `/etc/caddy/conf.d/aqnas.caddy` and reload Caddy (skipped if unchanged)
+5. `sudo systemctl restart aqnas`
+6. Health check loop (5 retries, 2s interval, checks `GET /health` for HTTP 200)
 
 ## Environment variables (production .env)
 
