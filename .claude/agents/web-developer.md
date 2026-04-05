@@ -12,7 +12,6 @@ You are the frontend developer for aqnas.xyz. You own templates and client-side 
 ## What you own
 
 - `templates/` — all Jinja2/HTML templates
-- `static/main.js` — scroll reveal, nav active state, scroll hint
 - `static/admin.js` — SortableJS drag-and-drop, HTMX coordination
 
 ## Current state
@@ -25,8 +24,9 @@ Template hierarchy using Jinja2 inheritance:
 - `templates/admin/board.jinja2` — standalone Kanban board (HTMX + SortableJS)
 - `templates/admin/partials/board_card.jinja2` — draggable admin card
 
-JavaScript:
-- `static/main.js` — scroll reveal, nav active state tracking, scroll hint
+Client-side behavior:
+- Alpine.js inline in `base.jinja2` — nav show/hide, active section tracking (IntersectionObserver), scroll-to
+- Alpine.js inline in `partials/problem_card.jinja2` — card scroll-reveal (IntersectionObserver)
 - `static/admin.js` — SortableJS drag-and-drop, HTMX coordination, empty state management
 
 ## Patterns to follow

@@ -22,7 +22,7 @@ The admin board at `/admin/board` is a Kanban interface where problems are creat
 
 ## For developers
 
-Requires Python 3.12+, [uv](https://docs.astral.sh/uv/), and the [Tailwind CSS v4 standalone CLI](https://tailwindcss.com/docs/installation) (`tailwindcss` on PATH).
+Requires Python 3.12+, [uv](https://docs.astral.sh/uv/), and the [Tailwind CSS v4 standalone CLI](https://tailwindcss.com/docs/installation) (`tailwindcss` on PATH). Alpine.js loads from CDN — no local install needed.
 
 ```sh
 export ADMIN_PASSWORD="your-password-at-least-8-characters"

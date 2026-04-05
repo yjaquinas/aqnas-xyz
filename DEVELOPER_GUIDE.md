@@ -19,10 +19,13 @@ aqnas/
 │   ├── routes/admin.py        # Admin CRUD routes (Kanban board)
 │   ├── static/                # CSS, JS, images, vendor libs
 │   │   ├── src/input.css      # Tailwind v4 source (style.css is gitignored, built at runtime)
-│   │   ├── main.js            # Nav, scroll reveal, section observer
 │   │   ├── admin.js           # SortableJS drag-and-drop, HTMX wiring
 │   │   └── vendor/            # Third-party JS (Sortable.min.js)
-│   └── templates/             # Jinja2 templates (base, pages, partials, admin)
+│   └── templates/
+│       ├── base.jinja2        # Shell: includes partials, defines blocks
+│       ├── partials/          # nav, hero, head_meta, alpine_init, problem_card, section
+│       ├── pages/             # index.jinja2
+│       └── admin/             # board.jinja2, partials/board_card.jinja2
 ├── infra/                     # Server config (not app code)
 │   ├── Caddyfile              # Reverse proxy: TLS, headers, static files
 │   ├── aqnas.service          # systemd unit (uvicorn, sandboxed)
@@ -32,7 +35,7 @@ aqnas/
 │   └── orbstack-staging.sh    # Local staging container setup
 ├── .github/workflows/
 │   └── deploy.yml             # SSH deploy on push to main
-├── deploy.sh                  # git pull → uv sync → tailwind build → restart → health check
+├── deploy.sh                  # git pull → uv sync → tailwind auto-install + build → restart → health check
 ├── run.sh                     # Local dev server (Tailwind watcher + uvicorn)
 ├── pyproject.toml
 └── uv.lock
@@ -72,9 +75,10 @@ Push to `main` → GitHub Actions SSHs into VM as `deploy` → runs `/opt/aqnas/
 
 1. `git pull origin main`
 2. `uv sync --frozen`
-3. `tailwindcss --input app/static/src/input.css --output app/static/style.css --minify`
-4. `sudo systemctl restart aqnas`
-5. Health check: curls `http://127.0.0.1:8000/health` up to 5 times (2s intervals). Fails if no HTTP 200.
+3. Auto-install `tailwindcss` standalone CLI if not on PATH (detects aarch64/x86_64, downloads from GitHub releases)
+4. `tailwindcss --input app/static/src/input.css --output app/static/style.css --minify`
+5. `sudo systemctl restart aqnas`
+6. Health check: curls `http://127.0.0.1:8000/health` up to 5 times (2s intervals). Fails if no HTTP 200.
 
 Concurrency: second deploy waits for first (never cancels). Job timeout: 5 minutes.
 
@@ -106,7 +110,7 @@ Internet → Cloudflare DNS → Oracle Cloud VM (Ubuntu 24.04 Arm)
 
 ### Security headers (Caddy)
 
-CSP (`default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'`), HSTS (1 year, preload), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, Server header removed.
+CSP (`default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'`), HSTS (1 year, preload), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, Server header removed.
 
 ---
 
@@ -148,15 +152,21 @@ When a single element exceeds ~10 Tailwind utility classes, extract it to a name
 | `.admin-delete-btn` | Card delete button |
 | `.sortable-ghost` / `.sortable-drag` | SortableJS drag states |
 
+### Frontend interactivity
+
+Public interactivity uses two Alpine.js components registered in `partials/alpine_init.jinja2`:
+- `nav` — scroll show/hide, active section tracking (IntersectionObserver), smooth scrolling, URL hash sync
+- `reveal` — entrance animation on scroll (used by problem cards)
+
+Nav markup with `x-data="nav"` lives in `partials/nav.jinja2`.
+No standalone public JS file. Admin board uses SortableJS (`admin.js`).
+
 ### JS-targeted elements
 
-JavaScript targets elements via component classes, IDs, and data attributes — not raw utility classes:
+Admin JavaScript targets elements via IDs and data attributes — not raw utility classes:
 
 | Selector | File | Purpose |
 |----------|------|---------|
-| `.problem-card` | main.js | Scroll reveal animation |
-| `.hero-scroll-hint` | main.js | Scroll hint click handler |
-| `.nav-link` | main.js | Active state tracking |
 | `[data-status]` | admin.js | Column identification |
 | `#gap-cards`, `#forge-cards`, `#strike-cards` | admin.js | SortableJS containers |
 | `[data-empty]` | admin.js | Empty state visibility toggle |

@@ -3,7 +3,7 @@
 ## What this project is
 
 The main Aqnas website. Brand presence, public Problems Board (The Gap), and
-the forge cycle made visible. FastAPI + Tailwind CSS v4 + HTMX on Oracle Cloud
+the forge cycle made visible. FastAPI + Tailwind CSS v4 + Alpine.js + HTMX on Oracle Cloud
 Ubuntu 24.04.
 
 This project IS the Aqnas brand in operation — every decision here must reflect
@@ -29,11 +29,19 @@ Three sections, fixed:
 
 Cards show title, tagline, divider, and story. Dynamic from database.
 
+Template layout: `base.jinja2` composes the page via `{% include %}`:
+`partials/head_meta.jinja2`, `partials/nav.jinja2`, `partials/hero.jinja2`,
+`partials/alpine_init.jinja2`. Section content via `{% block content %}`.
+
 ## Navigation
 
 Fixed top nav, auto-hides on scroll down, reappears on scroll up.
+Nav markup: `partials/nav.jinja2`. Alpine component: `partials/alpine_init.jinja2`.
+- `x-data="nav"` component registers via `Alpine.data()` — handles scroll show/hide, section tracking, smooth scrolling
+- IntersectionObserver tracks which section is visible, updates `activeSection` and URL hash
+- Nav hides on scroll down, shows on scroll up (50px threshold)
 Brand: arch/anvil SVG logo (links to top).
-Links: The Gap / The Forge / The Strike — active state tracks current section.
+Links: The Gap / The Forge / The Strike — active state driven by Alpine reactive data.
 
 ## Logo mark (do not modify without brand-designer approval)
 
@@ -78,9 +86,9 @@ Admin action:    admin_status_changed (info, no email)
 ## Deployment
 
 GitHub Actions (.github/workflows/deploy.yml):
-  Push to main → SSH into production → runs /opt/aqnas/deploy.sh
+  Push to main → SSH into production → runs /opt/aqnas/app/deploy.sh
 
-deploy.sh: git pull → uv sync --frozen → tailwindcss build (minified) → systemctl restart → health check
+deploy.sh: git pull → uv sync --frozen → auto-install tailwindcss CLI if missing → tailwindcss build (minified) → systemctl restart → health check
 
 ## Development workflow
 
