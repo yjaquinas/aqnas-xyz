@@ -27,7 +27,7 @@ aqnas/
 │       ├── pages/             # index.jinja2
 │       └── admin/             # board.jinja2, partials/board_card.jinja2
 ├── infra/                     # Server config (not app code)
-│   ├── Caddyfile              # Reverse proxy: TLS, headers, static files
+│   ├── aqnas.caddy            # Per-site Caddy config: TLS, headers, static files
 │   ├── aqnas.service          # systemd unit (uvicorn, sandboxed)
 │   ├── harden.sh              # VM hardening: UFW, fail2ban, SSH, auto-updates
 │   ├── backup.sh              # SQLite .backup + integrity check + rclone
@@ -45,7 +45,7 @@ aqnas/
 
 | Repo file | Server location |
 |-----------|----------------|
-| `infra/Caddyfile` | `/etc/caddy/Caddyfile` |
+| `infra/aqnas.caddy` | `/etc/caddy/conf.d/aqnas.caddy` |
 | `infra/aqnas.service` | `/etc/systemd/system/aqnas.service` |
 | `infra/backup-cron` | `/etc/cron.d/aqnas-backup` |
 | `infra/harden.sh` | Run once directly (`sudo ./harden.sh`) |
@@ -110,7 +110,7 @@ Internet → Cloudflare DNS → Oracle Cloud VM (Ubuntu 24.04 Arm)
 
 ### Security headers (Caddy)
 
-CSP (`default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'`), HSTS (1 year, preload), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, Server header removed.
+CSP (`default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'`), HSTS (1 year, preload), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, Server header removed.
 
 ---
 
@@ -155,7 +155,7 @@ When a single element exceeds ~10 Tailwind utility classes, extract it to a name
 ### Frontend interactivity
 
 Public interactivity uses two Alpine.js components registered in `partials/alpine_init.jinja2`:
-- `nav` — scroll show/hide, active section tracking (IntersectionObserver), smooth scrolling, URL hash sync
+- `nav` — active section tracking (IntersectionObserver), smooth scrolling, URL hash sync
 - `reveal` — entrance animation on scroll (used by problem cards)
 
 Nav markup with `x-data="nav"` lives in `partials/nav.jinja2`.

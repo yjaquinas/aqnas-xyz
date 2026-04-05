@@ -35,11 +35,10 @@ Template layout: `base.jinja2` composes the page via `{% include %}`:
 
 ## Navigation
 
-Fixed top nav, auto-hides on scroll down, reappears on scroll up.
+Fixed top nav, always visible.
 Nav markup: `partials/nav.jinja2`. Alpine component: `partials/alpine_init.jinja2`.
-- `x-data="nav"` component registers via `Alpine.data()` — handles scroll show/hide, section tracking, smooth scrolling
+- `x-data="nav"` component registers via `Alpine.data()` — handles section tracking, smooth scrolling
 - IntersectionObserver tracks which section is visible, updates `activeSection` and URL hash
-- Nav hides on scroll down, shows on scroll up (50px threshold)
 Brand: arch/anvil SVG logo (links to top).
 Links: The Gap / The Forge / The Strike — active state driven by Alpine reactive data.
 
