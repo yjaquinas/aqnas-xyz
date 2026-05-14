@@ -115,6 +115,22 @@ def seed_problems() -> None:
                 status="gap",
                 sort_order=1,
             ),
+            Problem(
+                title="The double dig",
+                tagline=(
+                    "Your wiki is out of date. Your agent reads it,"
+                    " trusts it, then has to read the code anyway."
+                ),
+                story=(
+                    "You build with AI agents. The wiki was written once"
+                    " and never kept up. Your agent reads it hoping to"
+                    " save time, finds it's wrong or missing, and digs"
+                    " through the codebase anyway. You pay for the wiki"
+                    " read, then pay again for the dig."
+                ),
+                status="gap",
+                sort_order=2,
+            ),
         ]
 
         for problem in seeds:
