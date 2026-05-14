@@ -12,13 +12,13 @@ aqnas.xyz {
 
     # Static files served directly by Caddy (bypasses FastAPI entirely)
     handle /static/* {
-        root * /opt/aqnas/app/app
+        root * /opt/aqnas-xyz/aqnas-xyz/app
         file_server
     }
 
     # Everything else reverse-proxied to Uvicorn
     handle {
-        reverse_proxy 127.0.0.1:8000 {
+        reverse_proxy 127.0.0.1:8011 {
             header_up X-Real-IP {remote_host}
         }
     }
@@ -28,7 +28,7 @@ aqnas.xyz {
 
     # Access logging
     log {
-        output file /var/log/caddy/aqnas-access.log {
+        output file /var/log/caddy/aqnas-xyz-access.log {
             roll_size 50MiB
             roll_keep 5
             roll_keep_for 168h
