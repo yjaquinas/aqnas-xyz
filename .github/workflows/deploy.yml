@@ -26,4 +26,4 @@ jobs:
       - name: Deploy
         run: |
           ssh deploy@${{ secrets.SSH_HOST }} \
-            "cd /opt/aqnas-xyz/aqnas-xyz && git pull origin main && bash deploy/run.sh"
+            "cd /opt/aqnas-xyz/aqnas-xyz && bash deploy/run.sh"
