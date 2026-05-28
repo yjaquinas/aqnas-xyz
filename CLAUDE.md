@@ -17,7 +17,7 @@ Stack: FastAPI + uv + Uvicorn, Caddy (auto HTTPS), SQLite WAL
 Repo: GitHub (aqnas-xyz)
 
 Package layout: `app/` (self-contained — templates and static inside)
-Dev: OrbStack ubuntu-staging container, `./run.sh`
+Dev: OrbStack `aqnas-dev` container, `./run.sh`
 
 ## Site structure
 
@@ -58,7 +58,7 @@ File: `app/static/icons/logo-dark-bg.svg` (dark bg variant), `app/static/favicon
 ## CSS conventions
 
 Tailwind CSS v4 with `@theme` in `app/static/src/input.css`. Compiled output
-(`app/static/style.css`) is gitignored — built by `run.sh` (watch) and `deploy.sh` (minified).
+(`app/static/style.css`) is gitignored — built by `run.sh` (watch) and `deploy/run.sh` (minified).
 
 Brand colors (use as Tailwind utilities like `bg-obsidian`, `text-cinnabar`):
 --color-obsidian: #0F172A (dark background)
@@ -84,14 +84,23 @@ Admin action:    admin_status_changed (info, no email)
 
 ## Deployment
 
-GitHub Actions (.github/workflows/deploy.yml):
-  Push to main → SSH into production → runs /opt/aqnas/app/deploy.sh
+GitHub Actions (`.github/workflows/deploy.yml`):
+  Push to main → SSH into production as `deploy` → runs `bash deploy/run.sh` in the repo at `/opt/aqnas-xyz/aqnas-xyz/`.
 
-deploy.sh: git pull → uv sync --frozen → auto-install tailwindcss CLI if missing → tailwindcss build (minified) → systemctl restart → health check
+The workflow is a thin SSH shell; all deploy logic lives in `deploy/run.sh`. The script does:
+
+1. `sg aqnas-xyz -c "git fetch origin main && git reset --hard origin/main"` — server is reproducible from origin/main, not source-of-truth itself
+2. `uv sync --frozen --no-dev` — production skips dev deps
+3. Auto-install `tailwindcss` standalone CLI if missing, then build `app/static/style.css --minify`
+4. Sync `infra/aqnas-xyz.caddy` to `/etc/caddy/conf.d/aqnas-xyz.caddy` if changed (then `sudo systemctl reload caddy`)
+5. `sudo systemctl restart aqnas-xyz`
+6. Health check: `http://127.0.0.1:8011/health` × 5 retries × 2s
+
+GitHub secrets: `SSH_HOST` (production IP), `SSH_PRIVATE_KEY` (deploy user's SSH key).
 
 ## Development workflow
 
-Local: OrbStack ubuntu-staging container
+Local: OrbStack `aqnas-dev` container
   Start: ./run.sh (uvicorn --reload)
   URL: http://localhost:8000
 
