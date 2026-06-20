@@ -4,11 +4,30 @@
 
       <h1 class="font-heading text-[clamp(2rem,5vw,3.5rem)] font-bold tracking-[0.2em] uppercase mb-sm">AQNAS</h1>
       <p class="font-body text-[clamp(1rem,2.5vw,1.25rem)] text-slate font-normal max-w-[600px]">
-        Notice the gap.<br>
-        Forge solutions.<br>
-        Strike.
+        Notice the gap<br>
+        Forge solutions<br>
+        Strike
       </p>
       <hr class="w-12 h-[3px] bg-cinnabar border-none mt-md" />
+
+      <!-- Section cards -->
+      <div class="grid grid-cols-1 gap-3 mt-md md:grid-cols-3">
+        <a href="#gap" class="block rounded-[4px] border border-border bg-surface-dark p-4 transition-colors duration-200 hover:border-slate">
+          <span class="font-heading block text-[0.875rem] font-bold tracking-[0.1em] uppercase text-alabaster">The Gap</span>
+          <span class="font-body mt-1 block text-[0.875rem] text-slate">Problems on the radar</span>
+          <span class="font-heading mt-2 block text-[1.5rem] font-bold text-cinnabar">{{ section_counts.gap }}</span>
+        </a>
+        <a href="#forge" class="block rounded-[4px] border border-border bg-surface-dark p-4 transition-colors duration-200 hover:border-slate">
+          <span class="font-heading block text-[0.875rem] font-bold tracking-[0.1em] uppercase text-alabaster">The Forge</span>
+          <span class="font-body mt-1 block text-[0.875rem] text-slate">Solutions being delivered</span>
+          <span class="font-heading mt-2 block text-[1.5rem] font-bold text-cinnabar">{{ section_counts.forge }}</span>
+        </a>
+        <a href="#strike" class="block rounded-[4px] border border-border bg-surface-dark p-4 transition-colors duration-200 hover:border-slate">
+          <span class="font-heading block text-[0.875rem] font-bold tracking-[0.1em] uppercase text-alabaster">The Strike</span>
+          <span class="font-body mt-1 block text-[0.875rem] text-slate">Problems solved</span>
+          <span class="font-heading mt-2 block text-[1.5rem] font-bold text-cinnabar">{{ section_counts.strike }}</span>
+        </a>
+      </div>
 
       <a href="#gap" class="hero-scroll-hint" aria-label="Scroll down">
         <span class="text-xs tracking-[0.15em] uppercase text-slate">Scroll</span>

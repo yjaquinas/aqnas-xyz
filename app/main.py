@@ -61,6 +61,11 @@ def index(request: Request, session: Session = Depends(get_session)):
             "gap_problems": gap_problems,
             "forge_problems": forge_problems,
             "strike_problems": strike_problems,
+            "section_counts": {
+                "gap": len(gap_problems),
+                "forge": len(forge_problems),
+                "strike": len(strike_problems),
+            },
         },
     )
 
