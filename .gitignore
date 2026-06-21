@@ -25,3 +25,5 @@ __pycache__/
 
 # Tailwind compiled output (built by deploy.sh and run.sh)
 app/static/style.css
+
+todo.txt

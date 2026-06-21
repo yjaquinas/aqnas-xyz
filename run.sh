@@ -3,6 +3,12 @@
 # Starts the Tailwind watcher (if input.css exists) and uvicorn with --reload.
 set -euo pipefail
 
+# Group-friendly umask: created files are 664, dirs are 775.
+# Required so subsequent deploys (running as `deploy`, in the `<project>` group)
+# can overwrite files created during this deploy. Default umask 022 produces
+# 644 files that only the original owner can rewrite.
+umask 002
+
 cd "$(dirname "$0")"
 
 TAILWIND_INPUT="app/static/src/input.css"
@@ -21,5 +27,5 @@ if [[ -f "$TAILWIND_INPUT" ]]; then
     echo "Tailwind watcher running (pid=$TW_PID)"
 fi
 
-# Start the FastAPI dev server with auto-reload on :8000
-uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+# Start the FastAPI dev server with auto-reload on :8001
+uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
