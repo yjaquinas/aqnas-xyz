@@ -38,7 +38,6 @@ aqnas-xyz/
 ├── .github/workflows/
 │   └── deploy.yml             # Thin SSH shell that calls deploy/run.sh
 ├── run.sh                     # Local dev server (Tailwind watcher + uvicorn)
-├── CLAUDE.md                  # Project-level Claude Code context
 ├── DEVELOPER_GUIDE.md         # This file
 ├── pyproject.toml
 └── uv.lock
@@ -64,7 +63,7 @@ aqnas-xyz/
 | `deploy` | GitHub Actions deploys | In `aqnas-xyz` group (group-write to repo via setgid). Sudoers wildcards: `systemctl restart *`, `systemctl reload caddy`, `systemctl status *`, `cp /opt/*/?*/infra/*.caddy /etc/caddy/conf.d/*.caddy`. No `.env` read access (`.env` is mode 600 owned by service user). |
 | `ubuntu` | Manual admin (you) | Full sudo. Nothing automated uses this user. |
 
-Blast radius containment: app exploit = trapped in `aqnas-xyz` (no sudo, `NoNewPrivileges=true`). Deploy key leak = can push code but can't read `.env` or escalate. See the studio's `deploy-procedure` skill at `~/.claude/skills/deploy-procedure/SKILL.md` for the full ownership model and `safe.directory` exceptions for both `deploy` and `aqnas-xyz` users.
+Blast radius containment: app exploit = trapped in `aqnas-xyz` (no sudo, `NoNewPrivileges=true`). Deploy key leak = can push code but can't read `.env` or escalate. for the full ownership model and `safe.directory` exceptions for both `deploy` and `aqnas-xyz` users.
 
 ### systemd sandboxing (`infra/aqnas-xyz.service`)
 
