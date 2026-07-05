@@ -5,15 +5,13 @@ set -euo pipefail
 
 export PATH="$HOME/.local/bin:$PATH"
 
-# ── Project config — edit these for your project ──────────────────────
+# ── Project config ────────────────────────────────────────────────────
 APP_DIR="/opt/aqnas-xyz/aqnas-xyz"
 SERVICE="aqnas-xyz"
 PORT=8011
 HEALTH_PATH="/health"
 HEALTH_TIMEOUT=10
 HEALTH_RETRIES=5
-TAILWIND_INPUT="app/static/src/input.css"
-TAILWIND_OUTPUT="app/static/style.css"
 # ──────────────────────────────────────────────────────────────────────
 
 cd "$APP_DIR"
@@ -23,45 +21,17 @@ echo "=== Deploying $SERVICE ==="
 #
 # Uses `sg` to activate the aqnas-xyz group for the wrapped command.
 # Without this, git's writes inside .git/objects/ can land as deploy:deploy
-# (despite the setgid bit on the repo dir), and the service user can't read
-# Uses `git reset --hard` rather than `git pull` — if the server's state
-# diverged for any reason, reset wins; source of truth is origin/main.
-echo "[1/6] Syncing to origin/main..."
+# (despite the setgid bit on the repo dir), and the service user can't read.
+# Uses `git reset --hard` rather than `git pull` so origin/main is truth.
+echo "[1/5] Syncing to origin/main..."
 sg "$SERVICE" -c "git fetch origin main && git reset --hard origin/main"
 
 # 2. Install/update dependencies
-echo "[2/6] Syncing dependencies..."
+echo "[2/5] Syncing dependencies..."
 uv sync --frozen --no-dev
 
-# 3. Build Tailwind CSS (skip if no input.css — not all projects use Tailwind)
-echo "[3/6] Building assets..."
-if [[ -f "$TAILWIND_INPUT" ]]; then
-    if ! command -v tailwindcss &> /dev/null; then
-        echo "  tailwindcss not found — installing standalone CLI..."
-        ARCH=$(uname -m)
-        case "$ARCH" in
-            aarch64|arm64) TW_ARCH="linux-arm64" ;;
-            x86_64)        TW_ARCH="linux-x64" ;;
-            *)             echo "FATAL: Unsupported architecture $ARCH"; exit 1 ;;
-        esac
-        TW_VERSION="v4.2.2"
-        mkdir -p "$HOME/.local/bin"
-        curl -fsSL "https://github.com/tailwindlabs/tailwindcss/releases/download/${TW_VERSION}/tailwindcss-${TW_ARCH}" \
-            -o "$HOME/.local/bin/tailwindcss"
-        chmod +x "$HOME/.local/bin/tailwindcss"
-        echo "  Installed tailwindcss $(tailwindcss --version 2>&1 | head -1)"
-    fi
-    tailwindcss -i "$TAILWIND_INPUT" -o "$TAILWIND_OUTPUT" --minify
-    if [[ ! -f "$TAILWIND_OUTPUT" ]]; then
-        echo "FATAL: Tailwind build produced no output"
-        exit 1
-    fi
-else
-    echo "  No Tailwind input at $TAILWIND_INPUT — skipping asset build"
-fi
-
-# 4. Sync Caddy config (if changed)
-echo "[4/6] Checking Caddy config..."
+# 3. Sync Caddy config (if changed)
+echo "[3/5] Checking Caddy config..."
 CADDY_SRC="infra/${SERVICE}.caddy"
 CADDY_DST="/etc/caddy/conf.d/${SERVICE}.caddy"
 if [[ -f "$CADDY_SRC" ]] && ! diff -q "$CADDY_SRC" "$CADDY_DST" &>/dev/null; then
@@ -73,12 +43,12 @@ else
     echo "  Caddy config unchanged or missing — skipping."
 fi
 
-# 5. Restart the application service
-echo "[5/6] Restarting $SERVICE service..."
+# 4. Restart the application service
+echo "[4/5] Restarting $SERVICE service..."
 sudo systemctl restart "$SERVICE"
 
-# 6. Health check
-echo "[6/6] Running health check..."
+# 5. Health check
+echo "[5/5] Running health check..."
 attempt=0
 while [[ $attempt -lt $HEALTH_RETRIES ]]; do
     attempt=$((attempt + 1))
