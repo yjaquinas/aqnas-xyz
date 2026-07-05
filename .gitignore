@@ -23,7 +23,6 @@ __pycache__/
 # MCP session artifacts
 .playwright-mcp/
 
-# Tailwind compiled output (built by deploy.sh and run.sh)
-app/static/style.css
+# Tailwind compiled output is now tracked (built once, shipped with code)
 
 todo.txt
