@@ -32,7 +32,7 @@ uv sync --frozen --no-dev
 
 # 3. Sync Caddy config (if changed)
 echo "[3/5] Checking Caddy config..."
-CADDY_SRC="infra/${SERVICE}.caddy"
+CADDY_SRC="$APP_DIR/infra/${SERVICE}.caddy"
 CADDY_DST="/etc/caddy/conf.d/${SERVICE}.caddy"
 if [[ -f "$CADDY_SRC" ]] && ! diff -q "$CADDY_SRC" "$CADDY_DST" &>/dev/null; then
     echo "  Caddy config changed — copying and reloading..."
