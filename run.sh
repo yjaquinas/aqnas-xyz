@@ -44,4 +44,4 @@ if [[ -f "$TAILWIND_INPUT" ]]; then
 fi
 
 # Start the FastAPI dev server with auto-reload on :8000
-uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8001

@@ -14,6 +14,7 @@ aqnas.xyz {
     handle /static/* {
         root * /opt/aqnas-xyz/aqnas-xyz/app
         file_server
+        header Cache-Control "no-cache, must-revalidate"
     }
 
     # Everything else reverse-proxied to Uvicorn
