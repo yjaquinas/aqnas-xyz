@@ -13,8 +13,7 @@ Cards show title, tagline, divider, story — all dynamic from database.
 
 ## CSS conventions
 
-- Tailwind v4 with `@theme` in `app/static/src/input.css`. Output (`style.css`) is gitignored, built by the standalone CLI.
-- Build: `npx tailwindcss -i app/static/src/input.css -o app/static/style.css [--minify]`
+- Tailwind v4 with `@theme` in `app/static/src/input.css`. Output (`style.css`) is tracked in the repo — rebuild with `tailwindcss --input app/static/src/input.css --output app/static/style.css --minify` before committing when `input.css` changes.
 - Dev: `./run.sh` (Tailwind watcher + uvicorn).
 - Components > 10 utility classes → extract to `@layer components` in `input.css`.
 - Current component classes: `.nav`, `.hero`, `.problem-card`, `.admin-*`, `.sortable-ghost`, `.sortable-drag`.
@@ -33,7 +32,7 @@ Cards show title, tagline, divider, story — all dynamic from database.
 
 ## Deploy
 
-Push to `main` → GitHub Actions SSHes as `deploy` → runs `deploy/run.sh` (6 steps: fetch+reset, `uv sync --frozen --no-dev`, Tailwind build, Caddy sync+reload, service restart, health check).
+Push to `main` → GitHub Actions SSHes as `deploy` → runs `deploy/run.sh` (5 steps: fetch+reset, `uv sync --frozen --no-dev`, Caddy sync+reload, service restart, health check).
 
 ## Server
 
