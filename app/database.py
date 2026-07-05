@@ -58,6 +58,37 @@ def init_db() -> None:
     SQLModel.metadata.create_all(engine)
     logger.info("Database tables created/verified at %s", _database_url)
 
+    # ── manual migration: add columns that were added after initial deploy ──
+    _migrate_add_columns(engine)
+
+
+def _migrate_add_columns(engine) -> None:
+    """Add columns that may be missing on existing databases."""
+    import sqlalchemy as sa
+
+    inspector = sa.inspect(engine)
+    existing = {c["name"] for c in inspector.get_columns("problem")}
+
+    NEW_COLUMNS: dict[str, str] = {
+        "url": "VARCHAR(500)",
+        "service_name": "VARCHAR(120)",
+        "short_description": "VARCHAR(300)",
+        "github_url": "VARCHAR(500)",
+    }
+
+    to_add = {name: typ for name, typ in NEW_COLUMNS.items() if name not in existing}
+    if not to_add:
+        return
+
+    with engine.connect() as conn:
+        for name, typ in to_add.items():
+            conn.execute(
+                sa.text(f"ALTER TABLE problem ADD COLUMN {name} {typ}")
+            )
+        conn.commit()
+
+    logger.info("Migrated %d new column(s) on table 'problem'", len(to_add))
+
 
 def get_session():
     """FastAPI dependency that yields a SQLModel Session.

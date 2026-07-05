@@ -6,6 +6,7 @@
   {% set section_label = "The Gap" %}
   {% set section_title = "Problems on the Radar" %}
   {% set section_empty = "No problems spotted yet. We're watching." %}
+  {% set section_bg = "" %}
   {% set problems = gap_problems %}
   {% include "partials/section.jinja2" %}
 
@@ -13,6 +14,7 @@
   {% set section_label = "The Forge" %}
   {% set section_title = "Solutions Being Delivered" %}
   {% set section_empty = "Nothing on the anvil. The fire is lit and waiting." %}
+  {% set section_bg = "bg-alabaster-dim" %}
   {% set problems = forge_problems %}
   {% include "partials/section.jinja2" %}
 
@@ -20,7 +22,13 @@
   {% set section_label = "The Strike" %}
   {% set section_title = "Problems Solved" %}
   {% set section_empty = "Nothing shipped yet. Strikes that matter take time to land." %}
+  {% set section_bg = "" %}
   {% set problems = strike_problems %}
   {% include "partials/section.jinja2" %}
 </main>
+
+<a href="#" class="section-top-btn" aria-label="Back to top" x-data="nav" x-show="activeSection">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  <span class="section-top-label">Top</span>
+</a>
 {% endblock %}

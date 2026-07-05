@@ -34,6 +34,10 @@ class Problem(SQLModel, table=True):
     created_at: datetime = Field(
         default_factory=lambda: datetime.now(timezone.utc),
     )
+    url: str | None = Field(default=None, max_length=500)
+    service_name: str | None = Field(default=None, max_length=120)
+    short_description: str | None = Field(default=None, max_length=300)
+    github_url: str | None = Field(default=None, max_length=500)
 
 
 class Vote(SQLModel, table=True):
@@ -79,6 +83,18 @@ class ProblemCreate(BaseModel):
     title: str = Field(max_length=120)
     tagline: str = Field(max_length=200)
     story: str
+
+
+class ProblemUpdate(BaseModel):
+    """Schema for updating a problem (admin edit modal)."""
+
+    title: str = Field(max_length=120)
+    tagline: str = Field(max_length=200)
+    story: str
+    url: str | None = None
+    service_name: str | None = None
+    short_description: str | None = None
+    github_url: str | None = None
 
 
 class ProblemMove(BaseModel):

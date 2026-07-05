@@ -58,4 +58,11 @@
 
   // Initial state
   updateEmptyStates();
+
+  // Close modals on backdrop click
+  document.addEventListener("click", function (e) {
+    if (e.target.tagName === "DIALOG") {
+      e.target.close();
+    }
+  });
 })();

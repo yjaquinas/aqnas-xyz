@@ -15,7 +15,7 @@ from sqlmodel import Session, select
 
 from app.auth import require_admin, require_htmx_header
 from app.database import get_session
-from app.models import Problem, ProblemCreate, ProblemMove
+from app.models import Problem, ProblemCreate, ProblemMove, ProblemUpdate
 from app.rate_limit import ADMIN_LIMIT, limiter
 from app.templating import templates
 
@@ -145,3 +145,53 @@ def delete_problem(
     session.commit()
 
     return Response(status_code=200)
+
+
+@router.patch(
+    "/problems/{problem_id}",
+    dependencies=[Depends(require_htmx_header)],
+)
+@limiter.limit(ADMIN_LIMIT)
+def update_problem(
+    request: Request,
+    problem_id: int,
+    title: str = Form(),
+    tagline: str = Form(),
+    story: str = Form(),
+    url: str | None = Form(default=None),
+    service_name: str | None = Form(default=None),
+    short_description: str | None = Form(default=None),
+    github_url: str | None = Form(default=None),
+    session: Session = Depends(get_session),
+):
+    """Update a problem card (title, tagline, story, plus strike fields)."""
+    problem = session.get(Problem, problem_id)
+    if not problem:
+        return Response(status_code=404)
+
+    data = ProblemUpdate(
+        title=title,
+        tagline=tagline,
+        story=story,
+        url=url or None,
+        service_name=service_name or None,
+        short_description=short_description or None,
+        github_url=github_url or None,
+    )
+
+    problem.title = data.title
+    problem.tagline = data.tagline
+    problem.story = data.story
+    problem.url = data.url
+    problem.service_name = data.service_name
+    problem.short_description = data.short_description
+    problem.github_url = data.github_url
+
+    session.add(problem)
+    session.commit()
+
+    return templates.TemplateResponse(
+        request,
+        "admin/partials/board_card.jinja2",
+        {"problem": problem},
+    )
