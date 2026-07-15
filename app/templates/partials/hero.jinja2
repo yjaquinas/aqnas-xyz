@@ -1,29 +1,35 @@
     <header class="hero">
-      <img class="w-24 h-auto mb-md md:w-28 lg:w-[120px]" src="/static/icons/logo-mark.svg" alt="" aria-hidden="true" />
+      <img class="w-16 h-auto sm:w-20 lg:w-24" src="/static/icons/logo-mark.svg" alt="" aria-hidden="true" />
 
-      <h1 class="font-heading text-[clamp(2rem,5vw,3.5rem)] font-bold tracking-[0.2em] uppercase mb-sm">AQNAS</h1>
-      <p class="font-body text-[clamp(1rem,2.5vw,1.25rem)] text-slate font-normal max-w-[600px] leading-[1.7]">
+      <h1 class="font-heading text-[clamp(1.5rem,4vw,2.5rem)] font-bold tracking-[0.2em] uppercase">AQNAS</h1>
+      <p class="font-body text-[clamp(0.875rem,2vw,1rem)] text-slate font-normal max-w-[400px] leading-[1.5]">
         Notice the gap<br>
         Forge solutions<br>
         Strike
       </p>
-      <hr class="w-12 h-[3px] bg-cinnabar border-none mt-md" />
+      <hr class="w-10 h-[2px] bg-cinnabar border-none" />
 
-      <div class="grid grid-cols-1 gap-3 mt-md md:grid-cols-3 w-full max-w-[700px]">
-        <a href="#gap" class="hero-card">
-          <span class="font-heading block text-[0.875rem] font-bold tracking-[0.1em] uppercase text-alabaster">The Gap</span>
-          <span class="font-body mt-1 block text-[0.875rem] text-slate">Problems on the radar</span>
-          <span class="font-heading mt-2 block text-[1.5rem] font-bold text-cinnabar">{{ section_counts.gap }}</span>
+      <div class="flex flex-col gap-2 w-full max-w-[500px]">
+        <a href="#gap" class="hero-card flex items-stretch">
+          <span class="hero-card-label">Gap</span>
+          <span class="hero-card-body">
+            <span class="font-body text-[0.8125rem] text-slate truncate">Problems on the radar</span>
+            <span class="hero-card-count">{{ section_counts.gap }}</span>
+          </span>
         </a>
-        <a href="#forge" class="hero-card">
-          <span class="font-heading block text-[0.875rem] font-bold tracking-[0.1em] uppercase text-alabaster">The Forge</span>
-          <span class="font-body mt-1 block text-[0.875rem] text-slate">Solutions being delivered</span>
-          <span class="font-heading mt-2 block text-[1.5rem] font-bold text-cinnabar">{{ section_counts.forge }}</span>
+        <a href="#forge" class="hero-card flex items-stretch">
+          <span class="hero-card-label">Forge</span>
+          <span class="hero-card-body">
+            <span class="font-body text-[0.8125rem] text-slate truncate">Solutions being delivered</span>
+            <span class="hero-card-count">{{ section_counts.forge }}</span>
+          </span>
         </a>
-        <a href="#strike" class="hero-card">
-          <span class="font-heading block text-[0.875rem] font-bold tracking-[0.1em] uppercase text-alabaster">The Strike</span>
-          <span class="font-body mt-1 block text-[0.875rem] text-slate">Problems solved</span>
-          <span class="font-heading mt-2 block text-[1.5rem] font-bold text-cinnabar">{{ section_counts.strike }}</span>
+        <a href="#strike" class="hero-card flex items-stretch">
+          <span class="hero-card-label">Strike</span>
+          <span class="hero-card-body">
+            <span class="font-body text-[0.8125rem] text-slate truncate">Problems solved</span>
+            <span class="hero-card-count">{{ section_counts.strike }}</span>
+          </span>
         </a>
       </div>
     </header>
