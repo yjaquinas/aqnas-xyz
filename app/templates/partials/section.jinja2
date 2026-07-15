@@ -5,7 +5,7 @@
       <h2 class="text-[clamp(1.5rem,3vw,2rem)] text-obsidian font-heading font-bold uppercase tracking-[0.08em] leading-[1.2]">{{ section_title }}</h2>
     </div>
     {% if problems %}
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-md flex-1 content-start w-full">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-sm md:gap-md flex-1 content-start w-full">
       {% for problem in problems %}
         {% set card_index = loop.index0 %}
         {% include "partials/problem_card.jinja2" %}

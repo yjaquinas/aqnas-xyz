@@ -1,4 +1,4 @@
-<article class="problem-card"
+<article class="problem-card{% if problem.status == 'strike' %} problem-card--strike{% endif %}"
          x-data="reveal"
          :class="{ 'is-visible': visible }"
          style="transition-delay: {{ card_index * 100 }}ms">
