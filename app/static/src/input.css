@@ -234,6 +234,16 @@
     line-height: 1.3;
   }
   .strike-link:hover { color: var(--color-cinnabar); }
+  .strike-favicon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 2px;
+  }
+  .strike-favicon--placeholder {
+    color: var(--color-slate);
+    opacity: 0.5;
+  }
   .strike-icon {
     flex-shrink: 0;
     vertical-align: middle;
@@ -268,6 +278,46 @@
   .strike-github-label { font-weight: 500; }
   .strike-github:hover .strike-icon {
     color: var(--color-obsidian);
+  }
+
+  /* --- OG Section (fetched via Alpine.js) --- */
+  .og-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .og-loading {
+    aspect-ratio: 1200 / 630;
+    width: 100%;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(90deg, var(--color-alabaster-dim) 25%, #e8ecf1 50%, var(--color-alabaster-dim) 75%);
+    background-size: 200% 100%;
+    animation: og-shimmer 1.5s ease-in-out infinite;
+  }
+  .og-image-container {
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    width: 100%;
+  }
+  .og-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .og-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-obsidian);
+    line-height: 1.4;
+    margin: 0;
+  }
+  .og-description {
+    font-size: 0.875rem;
+    color: var(--color-slate-mid);
+    line-height: 1.5;
+    margin: 0;
   }
 
   /* --- Admin: Shared Input/Textarea --- */
@@ -452,4 +502,8 @@
   0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
   40% { transform: translateY(6px); }
   60% { transform: translateY(3px); }
+}
+@keyframes og-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }

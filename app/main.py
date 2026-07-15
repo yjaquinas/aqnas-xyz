@@ -1,9 +1,12 @@
 """aqnas.xyz FastAPI application."""
 
 from contextlib import asynccontextmanager
+from html.parser import HTMLParser
+from urllib.parse import urljoin
 
+import httpx
 from fastapi import Depends, FastAPI, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from slowapi.errors import RateLimitExceeded
 from sqlmodel import Session, select
@@ -68,6 +71,84 @@ def index(request: Request, session: Session = Depends(get_session)):
             },
         },
     )
+
+
+# ── OG metadata parser ──────────────────────────────────────────────────
+
+
+class _OGParser(HTMLParser):
+    """Minimal HTML parser that extracts Open Graph meta tags and favicon."""
+
+    def __init__(self, page_url: str) -> None:
+        super().__init__()
+        self._page_url = page_url
+        self._tags: dict[str, str] = {}
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attrs_dict = dict(attrs)
+        if tag == "meta":
+            prop = attrs_dict.get("property", "") or ""
+            content = attrs_dict.get("content", "") or ""
+            if prop.startswith("og:") and content:
+                self._tags[prop.removeprefix("og:")] = content
+        elif tag == "link":
+            rel = (attrs_dict.get("rel") or "").lower()
+            href = attrs_dict.get("href") or ""
+            if not self._tags.get("favicon") and rel in ("icon", "shortcut icon") and href:
+                self._tags["favicon"] = href
+
+    @property
+    def result(self) -> dict[str, str | None]:
+        og_image = self._tags.get("image")
+        if og_image and not og_image.startswith(("http://", "https://", "data:")):
+            og_image = urljoin(self._page_url, og_image)
+        favicon = self._tags.get("favicon")
+        if favicon and not favicon.startswith(("http://", "https://", "data:")):
+            favicon = urljoin(self._page_url, favicon)
+        return {
+            "og_image": og_image,
+            "og_title": self._tags.get("title"),
+            "og_description": self._tags.get("description"),
+            "favicon": favicon,
+        }
+
+
+# ── API routes ──────────────────────────────────────────────────────────
+
+
+@app.get("/api/og-meta")
+@limiter.limit("20/minute")
+async def og_meta(request: Request, url: str):
+    """Fetch and return Open Graph metadata for a given URL."""
+    if not url.startswith(("http://", "https://")):
+        return JSONResponse(
+            {"og_image": None, "og_title": None, "og_description": None, "error": "Invalid URL"},
+            status_code=400,
+        )
+
+    headers = {
+        "User-Agent": "Mozilla/5.0 (compatible; aqnas-xyz/1.0; +https://aqnas.xyz)",
+        "Accept": "text/html",
+    }
+
+    try:
+        async with httpx.AsyncClient(timeout=5.0, follow_redirects=True) as client:
+            resp = await client.get(url, headers=headers)
+            resp.raise_for_status()
+    except httpx.TimeoutException:
+        return {"og_image": None, "og_title": None, "og_description": None, "error": "timeout"}
+    except httpx.HTTPStatusError:
+        return {"og_image": None, "og_title": None, "og_description": None, "error": "http_error"}
+    except Exception:
+        return {"og_image": None, "og_title": None, "og_description": None, "error": "fetch_failed"}
+
+    parser = _OGParser(url)
+    try:
+        parser.feed(resp.text)
+    except Exception:
+        return {"og_image": None, "og_title": None, "og_description": None, "error": "parse_failed"}
+
+    return parser.result | {"error": None}
 
 
 @app.get("/health")

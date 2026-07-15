@@ -38,5 +38,47 @@
             }, { threshold: 0.15 }).observe(this.$el);
           }
         }));
+
+        Alpine.data('ogFetch', () => ({
+          loading: false,
+          ogImage: null,
+          ogTitle: null,
+          ogDescription: null,
+          favicon: null,
+          error: null,
+          fetched: false,
+          init() {
+            const url = this.$el.dataset.ogUrl;
+            if (!url) return;
+            new IntersectionObserver((entries, obs) => {
+              if (entries[0].isIntersecting) {
+                obs.unobserve(this.$el);
+                this.fetchOG(url);
+              }
+            }, { threshold: 0.15 }).observe(this.$el);
+          },
+          async fetchOG(url) {
+            this.loading = true;
+            try {
+              const resp = await fetch(`/api/og-meta?url=${encodeURIComponent(url)}`);
+              const data = await resp.json();
+              if (data.error) {
+                this.error = data.error;
+                console.warn('ogFetch: no OG data for', url, data.error);
+              } else {
+                this.ogImage = data.og_image;
+                this.ogTitle = data.og_title;
+                this.ogDescription = data.og_description;
+                this.favicon = data.favicon;
+              }
+            } catch (e) {
+              this.error = e.message ?? 'unknown';
+              console.warn('ogFetch: fetch error for', url, this.error);
+            } finally {
+              this.loading = false;
+              this.fetched = true;
+            }
+          }
+        }));
       });
     </script>
