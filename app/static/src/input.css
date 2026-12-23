@@ -70,6 +70,33 @@
     }
   }
 
+  .nav-github {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    color: var(--color-slate);
+    transition: color 0.2s;
+  }
+  .nav-github:hover, .nav-github:focus-visible {
+    color: var(--color-alabaster);
+  }
+
+  .footer-github {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--color-slate);
+    font-size: 0.8125rem;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-github:hover, .footer-github:focus-visible {
+    color: var(--color-alabaster);
+  }
+
   /* --- Nav Link (typography + hover/active states) --- */
   .nav-link {
     font-family: var(--font-heading);

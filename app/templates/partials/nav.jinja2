@@ -1,3 +1,4 @@
+{% from "partials/icons.jinja2" import github_icon %}
     <nav class="nav" id="nav"
          x-data="nav">
       <a href="#" class="flex items-center no-underline shrink-0" aria-label="Back to top">
@@ -14,4 +15,7 @@
            :class="{ 'is-active': activeSection === 'strike' }"
            @click.prevent="scrollTo('#strike')">The Strike</a>
       </div>
+      <a href="https://github.com/yjaquinas" target="_blank" rel="noopener noreferrer" class="nav-github" aria-label="GitHub profile">
+        {{ github_icon() }}
+      </a>
     </nav>

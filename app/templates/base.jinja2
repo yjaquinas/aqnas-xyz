@@ -1,3 +1,4 @@
+{% from "partials/icons.jinja2" import github_icon %}
 <!doctype html>
 <html lang="en" class="scroll-smooth">
   <head>
@@ -15,7 +16,13 @@
     <footer class="bg-obsidian text-alabaster py-xl px-md text-center">
       <p class="font-body text-[0.9375rem] text-slate italic max-w-[480px] mx-auto mb-md leading-[1.6]">Notice the gap. Forge solutions. Strike.</p>
       <hr class="w-8 h-0.5 bg-cinnabar border-none mx-auto mb-md" />
-      <a href="mailto:aqnas@aqnas.xyz" class="text-[0.8125rem] text-slate opacity-60 no-underline hover:opacity-100 transition-opacity">aqnas@aqnas.xyz</a>
+      <div class="flex flex-wrap items-center justify-center gap-x-sm gap-y-xs">
+        <a href="mailto:aqnas@aqnas.xyz" class="text-[0.8125rem] text-slate opacity-60 no-underline hover:opacity-100 transition-opacity">aqnas@aqnas.xyz</a>
+        <a href="https://github.com/yjaquinas" target="_blank" rel="noopener noreferrer" class="footer-github">
+          {{ github_icon(16) }}
+          GitHub
+        </a>
+      </div>
       <p class="text-[0.8125rem] text-slate opacity-60 mt-xs">&copy; 2026 AQNAS</p>
     </footer>
 
