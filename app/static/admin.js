@@ -4,6 +4,13 @@
 (function () {
   "use strict";
 
+  var createForm = document.getElementById("create-problem-form");
+  createForm.addEventListener("htmx:afterRequest", function (event) {
+    if (event.detail.successful) {
+      createForm.reset();
+    }
+  });
+
   // Initialize SortableJS on each column's card container
   ["gap-cards", "forge-cards", "strike-cards"].forEach(function (id) {
     var el = document.getElementById(id);

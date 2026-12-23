@@ -20,11 +20,11 @@
   </header>
 
   <!-- Create form -->
-  <form class="flex gap-3 p-4 md:py-4 md:px-8 bg-white border-b border-border flex-wrap items-start"
+  <form id="create-problem-form"
+        class="flex gap-3 p-4 md:py-4 md:px-8 bg-white border-b border-border flex-wrap items-start"
         hx-post="/admin/problems"
         hx-target="#gap-cards"
-        hx-swap="beforeend"
-        hx-on::after-request="if(event.detail.successful) this.reset()">
+        hx-swap="beforeend">
     <input type="text" name="title" placeholder="Problem title" required maxlength="120" class="admin-input flex-1 min-w-[150px]" />
     <input type="text" name="tagline" placeholder="Tagline" required maxlength="200" class="admin-input flex-1 min-w-[150px]" />
     <textarea name="story" placeholder="The story..." required rows="2" class="admin-input flex-[2] min-w-[200px] resize-y"></textarea>
